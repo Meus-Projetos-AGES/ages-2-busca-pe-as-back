@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Get, Param } from "@nestjs/common";
+import { Controller, Post, Body, Get, Param, HttpCode } from "@nestjs/common";
 
 import { SellerService } from '../service/seller.service';
 import { Car, Seller } from "@prisma/client";
@@ -113,7 +113,8 @@ export class SellerController {
     return this.sellerService.create(data);
   }
 
-  @ApiOperation({ summary: 'list cars' })
+  @ApiOperation({ summary: 'list cars' })//consulta de estoque
+  @HttpCode(200)
   @Get(':id/cars')
   async ListCars(@Param('id') id: number): Promise<Car[]> {
     return this.sellerService.stock(id);
