@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { UserService } from 'src/user/service/user.service';
-import { Car, Seller } from "@prisma/client";
+import { Car, Part, Seller } from "@prisma/client";
 import { SellerDTO } from '../dtos/seller.dto';
 
 @Injectable()
@@ -41,13 +41,19 @@ export class SellerService {
       },
     });
   }
-  async stock(id: number): Promise<Car[]>  {
+  async stock(id: number): Promise<Car[]> {
     return this.prisma.car.findMany({
       where: {
-        seller_id: parseInt(id.toString())
+        seller_id: parseInt(id.toString()),
       },
       include: { parts: true },
-
     });
-}
+  }
+  async parts(car_id: number): Promise<Part[]> {
+    return this.prisma.part.findMany({
+      where: {
+        car_id: parseInt(car_id.toString()),
+      },
+    });
+  }
 }
