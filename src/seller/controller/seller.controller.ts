@@ -122,9 +122,13 @@ export class SellerController {
 
   @ApiOperation({ summary: 'list parts by car' }) //consulta de estoque
   @HttpCode(200)
-  @Get(':car_id/parts')
-  async ListParts(@Param('id') id: number): Promise<Part[]> {
+  @Get(':seller_id/car/:car_id/parts')
+  async ListParts(
+    @Param('seller_id') seller_id: number,
+    @Param('car_id') car_id: number,
+  ): Promise<Car & { parts: Part[] }> {
     //verificar o id do Vendedor e confirmar que o carro pertence a ele
-    return this.sellerService.parts(id);
+
+    return this.sellerService.parts(seller_id, car_id);
   }
 }
