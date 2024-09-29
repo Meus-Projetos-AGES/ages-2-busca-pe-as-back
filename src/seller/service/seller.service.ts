@@ -20,7 +20,7 @@ export class SellerService {
       role_id: 2,
     });
 
-    return this.prisma.seller.create({
+    const seller = await this.prisma.seller.create({
       data: {
         user_id: user.id,
         seller_code: data.seller_code,
@@ -40,6 +40,8 @@ export class SellerService {
         postal_code: data.postal_code,
       },
     });
+
+    return seller;
   }
   async stock(seller_id: number): Promise<Car[]> {
     return this.prisma.car.findMany({

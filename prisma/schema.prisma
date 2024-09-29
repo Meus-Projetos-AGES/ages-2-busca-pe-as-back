@@ -96,7 +96,7 @@ model Seller {
   company_name    String   @db.VarChar
   trading_name    String   @db.VarChar
 
-  document_number String   @db.VarChar(11)
+  document_number String   @db.VarChar(14)
 
   email           String   @db.VarChar
 
