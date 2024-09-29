@@ -38,7 +38,7 @@ export class AuthGuard implements CanActivate {
           secret: constants.jwtSecretKey
         }
       );
-
+      request['user'] = payload;
     } catch {
       throw new UnauthorizedException();
     }

@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Get, Param, HttpCode } from '@nestjs/common';
+import { Controller, Post, Body, Get, Param, HttpCode, Req } from '@nestjs/common';
 
 import { SellerService } from '../service/seller.service';
 import { Car, Part, Seller } from '@prisma/client';
@@ -124,11 +124,11 @@ export class SellerController {
   @HttpCode(200)
   @Get(':seller_id/car/:car_id/parts')
   async ListParts(
+    @Req() request: Request,
     @Param('seller_id') seller_id: number,
     @Param('car_id') car_id: number,
   ): Promise<Car & { parts: Part[] }> {
-    //verificar o id do Vendedor e confirmar que o carro pertence a ele
-
+    console.log("REQUEST", request)
     return this.sellerService.parts(seller_id, car_id);
   }
 }
