@@ -4,7 +4,7 @@ CREATE TABLE "Seller" (
     "seller_code" VARCHAR(11) NOT NULL,
     "company_name" VARCHAR NOT NULL,
     "trading_name" VARCHAR NOT NULL,
-    "document_number" VARCHAR(11) NOT NULL,
+    "document_number" VARCHAR(14) NOT NULL,
     "email" VARCHAR NOT NULL,
     "phone_country_code" VARCHAR(3) NOT NULL,
     "phone_area_code" VARCHAR(2) NOT NULL,
