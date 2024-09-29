@@ -4,6 +4,7 @@ import { SellerService } from '../service/seller.service';
 import { Car, Part, Seller } from '@prisma/client';
 import { SellerDTO } from '../dtos/seller.dto';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
+import { Request } from 'express';
 
 @Controller('seller')
 export class SellerController {
@@ -128,7 +129,7 @@ export class SellerController {
     @Param('seller_id') seller_id: number,
     @Param('car_id') car_id: number,
   ): Promise<Car & { parts: Part[] }> {
-    console.log("REQUEST", request)
+    console.log("REQUEST", request.user)
     return this.sellerService.parts(seller_id, car_id);
   }
 }
