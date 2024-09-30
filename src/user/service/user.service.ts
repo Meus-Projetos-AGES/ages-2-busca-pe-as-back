@@ -88,7 +88,7 @@ export class UserService {
   async remove(id: number): Promise<User> {
     return this.prisma.user.update({
       where: { id: parseInt(id.toString()) },
-      data: { 
+      data: {
         is_active: false,
         updated_at: new Date()
        },

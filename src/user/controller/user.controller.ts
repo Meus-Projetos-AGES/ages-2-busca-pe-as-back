@@ -11,11 +11,12 @@ import { UserService } from '../service/user.service';
 import { User } from '@prisma/client';
 import { UserDTO } from '../dtos/user.dto';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
+import { Auth } from "../../auth/auth.decorator";
+import { Public } from 'src/auth/public.decorator';
 
 @Controller()
 export class UserController {
   constructor(private userService: UserService) {}
-
   @ApiOperation({ summary: 'Get all users' })
   @Get('user')
   async findAll(): Promise<User[]> {
@@ -24,6 +25,7 @@ export class UserController {
 
   @ApiOperation({ summary: 'Get a user by id' })
   @Get('user/:id')
+  @Auth(['admin'])
   async findOne(@Param('id') id: number): Promise<User> {
     return this.userService.findOne(id);
   }
@@ -56,6 +58,7 @@ export class UserController {
       },
     },
   })
+  @Public()
   @Post('user')
   async create(@Body() data: UserDTO): Promise<User> {
     return this.userService.create(data);
