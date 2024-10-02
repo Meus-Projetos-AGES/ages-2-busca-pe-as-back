@@ -7,13 +7,16 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { constants } from 'src/constants';
 import { Request } from 'express';
-import { Auth } from './auth.decorator'
-import { Reflector } from "@nestjs/core";
-import { IS_PUBLIC_KEY } from "./public.decorator";
+import { Auth } from './auth.decorator';
+import { Reflector } from '@nestjs/core';
+import { IS_PUBLIC_KEY } from './public.decorator';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
-  constructor(private jwtService: JwtService, private reflector: Reflector) {}
+  constructor(
+    private jwtService: JwtService,
+    private reflector: Reflector,
+  ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
@@ -27,27 +30,22 @@ export class AuthGuard implements CanActivate {
     const token = this.extractTokenFromHeader(request);
     const roles = this.reflector.get(Auth, context.getHandler());
     if (!token || roles.length === 0) {
-
       throw new UnauthorizedException();
     }
     let payload;
     try {
-       payload = await this.jwtService.verifyAsync(
-        token,
-        {
-          secret: constants.jwtSecretKey
-        }
-      );
+      payload = await this.jwtService.verifyAsync(token, {
+        secret: constants.jwtSecretKey,
+      });
       request['user'] = payload;
     } catch {
       throw new UnauthorizedException();
     }
     console.log(payload);
     console.log(roles);
-    if (!roles.find(role => role === payload.role)) {
-      console.log("cai no if");
+    if (!roles.find((role) => role === payload.role)) {
+      console.log('cai no if');
       throw new UnauthorizedException();
-
     }
 
     return true;

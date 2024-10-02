@@ -52,7 +52,20 @@ export class SellerService {
     });
   }
 
-  async parts(seller_id: number, car_id: number): Promise<(Car & { parts: Part[] })> {
+  async parts(
+    user_id: string,
+    seller_id: string,
+    car_id: number,
+  ): Promise<Car & { parts: Part[] }> {
+    if (user_id != seller_id) {
+      throw new HttpException(
+        {
+          status: HttpStatus.UNAUTHORIZED,
+          error: 'User_id does not match Seller_id',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
     return this.prisma.car
       .findUnique({
         where: {
