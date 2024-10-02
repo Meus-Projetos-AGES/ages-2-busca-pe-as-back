@@ -1,5 +1,5 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import { Role, User } from '@prisma/client';
+import { Car, Role, User } from '@prisma/client';
 
 import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { UserDTO } from '../dtos/user.dto';
@@ -94,4 +94,5 @@ export class UserService {
        },
     });
   }
+
 }
