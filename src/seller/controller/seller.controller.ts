@@ -1,9 +1,19 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Body,
+  Get,
+  Param,
+  HttpCode,
+  Req,
+} from '@nestjs/common';
 
 import { SellerService } from '../service/seller.service';
-import { Seller } from '@prisma/client';
+import { Car, Part, Seller } from '@prisma/client';
 import { SellerDTO } from '../dtos/seller.dto';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
+import { Auth } from '../../auth/auth.decorator';
+import { Request } from 'express';
 
 @Controller('seller')
 export class SellerController {
@@ -109,7 +119,25 @@ export class SellerController {
   })
   @Post()
   async createSeller(@Body() data: SellerDTO): Promise<Seller> {
-    console.log(data);
     return this.sellerService.create(data);
+  }
+
+  @ApiOperation({ summary: 'list cars' }) //consulta de estoque
+  @HttpCode(200)
+  @Get(':id/cars')
+  async ListCars(@Param('id') id: number): Promise<Car[]> {
+    return this.sellerService.stock(id);
+  }
+
+  @ApiOperation({ summary: 'list parts by car' }) //consulta de estoque
+  @HttpCode(200)
+  @Get(':seller_id/car/:car_id/parts')
+  @Auth(['default', 'admin'])
+  async ListParts(
+    @Req() request: Request,
+    @Param('seller_id') seller_id: string,
+    @Param('car_id') car_id: number,
+  ): Promise<Car & { parts: Part[] }> {
+    return this.sellerService.parts(request.user.id, seller_id, car_id);
   }
 }

@@ -7,10 +7,18 @@ import { UserModule } from './user/user.module';
 import { AuthModule } from './auth/auth.module';
 import { SellerModule } from './seller/seller.module';
 import { CarModule } from './car/car.module';
+import { AuthGuard } from "./auth/auth.guard";
+import { APP_GUARD } from "@nestjs/core";
 
 @Module({
   imports: [UserModule, SharedModule, AuthModule, UserModule, SellerModule, CarModule],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: AuthGuard,
+    }
+  ],
 })
 export class AppModule {}

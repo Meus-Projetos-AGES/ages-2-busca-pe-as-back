@@ -930,7 +930,7 @@ async function createPartStatus() {
     update: {},
     create: {
       id: 1,
-      enumerator: 'new',
+      enumerator: 'available',
     },
   });
 
@@ -939,7 +939,7 @@ async function createPartStatus() {
     update: {},
     create: {
       id: 2,
-      enumerator: 'used',
+      enumerator: 'unavailable',
     },
   });
 
