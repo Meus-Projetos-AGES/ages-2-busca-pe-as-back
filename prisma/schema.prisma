@@ -53,8 +53,8 @@ model User {
   role            Role     @relation("RoleUsers", fields: [role_id], references: [id])
 
 
-  Seller Seller[] @relation("SellerUser")
-  Buyer Buyer[] @relation("BuyerUser")
+  Seller Seller? @relation("SellerUser")
+  Buyer Buyer? @relation("BuyerUser")
   PurchaseUser PurchaseUser[] @relation("PurchaseUser")
 
   @@map("User")
