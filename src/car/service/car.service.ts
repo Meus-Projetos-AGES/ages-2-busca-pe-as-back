@@ -3,9 +3,13 @@ import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { CarDTO } from 'src/car/dtos/car.dto';
 import { PartDTO } from '../dtos/part.dto';
 import { HttpException, HttpStatus } from '@nestjs/common'; // Importações NestJS, se estiver usando
+import { Part } from '@prisma/client';
 
 @Injectable()
 export class CarService {
+  getParts(): { id: number; car_id: number; part_status_id: number; part_type_id: number; description: string; price: number; updated_at: Date; created_at: Date; }[] | PromiseLike<{ id: number; car_id: number; part_status_id: number; part_type_id: number; description: string; price: number; updated_at: Date; created_at: Date; }[]> {
+      throw new Error('Method not implemented.');
+  }
   carService: any;
   constructor(
     private prisma: PrismaService,
@@ -64,6 +68,10 @@ export class CarService {
     } catch (error) {
 
       throw new HttpException({ error: "Erro ao criar carro" }, HttpStatus.BAD_REQUEST);
+    }
   }
-  } 
+  
+  async findParts(): Promise<Part[]> {
+    return this.prisma.part.findMany();
+  }
 }

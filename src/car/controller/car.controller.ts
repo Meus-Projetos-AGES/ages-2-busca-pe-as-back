@@ -1,12 +1,15 @@
 import {
     Body,
         Controller,
+        Get,
         Param,
         Post,
 } from '@nestjs/common';
 import { CarService } from '../service/car.service'; 
-import { CarDTO } from '../dtos/car.dto'; 
+import { CarDTO } from '../dtos/car.dto';
+import { PartDTO } from '../dtos/part.dto';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
+import { Part } from '@prisma/client';
 
 @Controller()
 export class CarController {
@@ -74,6 +77,12 @@ export class CarController {
     @Post('seller/:seller_id/cars')
     async create(@Param('seller_id') seller_id: number, @Body() data: CarDTO): Promise<{ car_id: number }> {
         return this.carService.create(Number(seller_id), data);
+    }
+    
+    @ApiOperation({ summary: 'get all parts' })
+    @Get('parts')
+    async getParts(): Promise<Part[]> {
+        return this.carService.getParts();
     }
 }
   
