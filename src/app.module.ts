@@ -6,19 +6,27 @@ import { SharedModule } from './shared/shared.module';
 import { UserModule } from './user/user.module';
 import { AuthModule } from './auth/auth.module';
 import { SellerModule } from './seller/seller.module';
-import { AuthService } from "./auth/service/auth.service";
-import { AuthGuard } from "./auth/auth.guard";
-import { APP_GUARD } from "@nestjs/core";
+import { BuyerModule } from './buyer/buyer.module';
+import { AuthService } from './auth/service/auth.service';
+import { AuthGuard } from './auth/auth.guard';
+import { APP_GUARD } from '@nestjs/core';
 
 @Module({
-  imports: [UserModule, SharedModule, AuthModule, UserModule, SellerModule],
+  imports: [
+    UserModule,
+    SharedModule,
+    AuthModule,
+    UserModule,
+    SellerModule,
+    BuyerModule,
+  ],
   controllers: [AppController],
   providers: [
     AppService,
     {
       provide: APP_GUARD,
       useClass: AuthGuard,
-    }
+    },
   ],
 })
 export class AppModule {}
