@@ -3,6 +3,7 @@ import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { CarDTO } from 'src/car/dtos/car.dto';
 import { PartDTO } from '../dtos/part.dto';
 import { HttpException, HttpStatus } from '@nestjs/common'; // Importações NestJS, se estiver usando
+import { Brand } from '@prisma/client';
 
 @Injectable()
 export class CarService {
@@ -64,6 +65,11 @@ export class CarService {
     } catch (error) {
 
       throw new HttpException({ error: "Erro ao criar carro" }, HttpStatus.BAD_REQUEST);
-  }
+    }
   } 
+
+  async findBrands(): Promise<Brand[]> {
+    return await this.prisma.brand.findMany();
+  }
+
 }
