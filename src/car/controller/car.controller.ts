@@ -1,6 +1,5 @@
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { CarDTO } from '../dtos/car.dto';
-import { BrandDTO } from '../dtos/brand.dto';
 import { CarService } from '../service/car.service';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
 import { Brand } from '@prisma/client';

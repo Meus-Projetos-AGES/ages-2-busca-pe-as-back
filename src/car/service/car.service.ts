@@ -43,13 +43,6 @@ export class CarService {
     }
 
     try {
-      console.log('aqui agr');
-      console.log('seller_id', seller_id);
-      console.log('model_id', data.model.model_id);
-      console.log('release_year', data.release_year);
-      console.log('cost', data.cost);
-      console.log('purchase_date', data.purchase_date);
-
       const car = await this.prisma.car.create({
         data: {
           seller_id: seller_id,
@@ -60,8 +53,6 @@ export class CarService {
         },
       });
 
-      console.log('car criado', car);
-
       const partsData: PartDTO[] = data.parts.map((pData: PartDTO) => ({
         car_id: car.id,
         part_status_id: 1,
@@ -70,13 +61,10 @@ export class CarService {
         price: pData.price,
       }));
 
-      console.log('partsData', partsData);
-
-      const parts = await this.prisma.part.createMany({
+      await this.prisma.part.createMany({
         data: partsData,
       });
 
-      console.log('partes criadas', parts);
       return { car_id: car.id };
     } catch (error) {
       throw new HttpException(
