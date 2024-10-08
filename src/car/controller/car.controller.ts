@@ -78,6 +78,7 @@ export class CarController {
   }
 
   @ApiOperation({ summary: 'Get all brands' })
+  @Auth('seller')
   @Get('brand')
   async findAll(): Promise<Brand[]> {
     return this.carService.findBrands();

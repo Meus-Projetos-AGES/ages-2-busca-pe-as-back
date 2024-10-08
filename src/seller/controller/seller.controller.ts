@@ -117,6 +117,7 @@ export class SellerController {
       },
     },
   })
+  @Auth('admin')
   @Post()
   async createSeller(@Body() data: SellerDTO): Promise<Seller> {
     return this.sellerService.create(data);
