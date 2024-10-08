@@ -1,9 +1,9 @@
-import { Body, Controller, HttpCode, Post } from "@nestjs/common";
+import { Body, Controller, HttpCode, Post } from '@nestjs/common';
 
 import { AuthService } from 'src/auth/service/auth.service';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
 import { AuthDTO } from '../dtos/auth.dto';
-import { Public } from "../public.decorator";
+import { Public } from '../public.decorator';
 
 @Controller('auth')
 export class AuthController {
