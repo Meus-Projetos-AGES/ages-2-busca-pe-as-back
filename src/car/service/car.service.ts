@@ -3,7 +3,7 @@ import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { CarDTO } from 'src/car/dtos/car.dto';
 import { PartDTO } from '../dtos/part.dto';
 import { HttpException, HttpStatus } from '@nestjs/common'; // Importações NestJS, se estiver usando
-import { Brand } from '@prisma/client';
+import { Brand, Model } from '@prisma/client';
 
 @Injectable()
 export class CarService {
@@ -74,7 +74,11 @@ export class CarService {
     }
   }
 
-  async findBrands(): Promise<Brand[]> {
+  async findAllBrands(): Promise<Brand[]> {
     return await this.prisma.brand.findMany();
+  }
+
+  async findAllModels(): Promise<Model[]> {
+    return this.prisma.model.findMany();
   }
 }
