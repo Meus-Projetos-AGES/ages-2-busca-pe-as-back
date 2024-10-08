@@ -25,7 +25,7 @@ export class UserController {
 
   @ApiOperation({ summary: 'Get a user by id' })
   @Get('user/:id')
-  @Auth(['admin'])
+  @Auth('admin')
   async findOne(@Param('id') id: number): Promise<User> {
     return this.userService.findOne(id);
   }
