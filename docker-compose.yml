@@ -1,13 +1,19 @@
-version: '3.3'
+version: '3.8'
 services:
-  # app:
-  #   build: .
-  #   depends_on:
-  #     - postgres
-  #   environment:
-  #     DATABASE_URL: postgresql://my_user:my_pwd@localhost:5432/automotive_parts_organizational_system
-  #   ports:
-  #     - "3000:3000"
+  app:
+    build: .
+    container_name: app-container
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgresql://my_user:my_pwd@postgres:5432/automotive_parts_organizational_system
+    ports:
+      - "3000:3000"
+    networks:
+      - app-network
+    # Descomente as linhas abaixo se desejar montar volumes (por exemplo, para desenvolvimento)
+    # volumes:
+    #   - ./:/app
   postgres:
     image: postgres:15
     container_name: postgres-database-container
@@ -15,8 +21,16 @@ services:
       POSTGRES_USER: my_user
       POSTGRES_PASSWORD: my_pwd
       POSTGRES_DB: automotive_parts_organizational_system
-    ports:
-      - "5432:5432"
-# volumes:
-#   postgres_data:
-#     driver: local
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+    # Você pode comentar a linha abaixo se não precisar acessar o banco de dados fora do Docker
+    # ports:
+    #   - "5432:5432"
+
+volumes:
+  postgres_data:
+
+networks:
+  app-network:
