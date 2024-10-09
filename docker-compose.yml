@@ -6,7 +6,9 @@ services:
     depends_on:
       - postgres
     environment:
-      DATABASE_URL: postgresql://my_user:my_pwd@postgres:5432/automotive_parts_organizational_system
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - HASH_SALT=${HASH_SALT}
     ports:
       - "3000:3000"
     networks:
