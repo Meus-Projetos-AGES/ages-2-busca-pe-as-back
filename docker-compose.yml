@@ -7,7 +7,7 @@ services:
       - postgres
     environment:
       - DATABASE_URL=${DATABASE_URL}
-      - JWT_SECRET=${JWT_SECRET}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
       - HASH_SALT=${HASH_SALT}
     ports:
       - "3000:3000"
