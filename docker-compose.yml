@@ -10,7 +10,7 @@ services:
     ports:
       - "3000:3000"
     networks:
-      - app-network  
+      - app-network
     restart: unless-stopped
     # Descomente as linhas abaixo se desejar montar volumes (por exemplo, para desenvolvimento)
     # volumes:
