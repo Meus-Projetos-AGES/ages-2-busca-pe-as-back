@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { UserService } from 'src/user/service/user.service';
-import { Seller } from '@prisma/client';
+import { Car, Part, Seller } from '@prisma/client';
 import { SellerDTO } from '../dtos/seller.dto';
 
 @Injectable()
@@ -42,5 +42,49 @@ export class SellerService {
     });
 
     return seller;
+  }
+  async stock(seller_id: number): Promise<Car[]> {
+    return this.prisma.car.findMany({
+      where: {
+        seller_id: parseInt(seller_id.toString()),
+      },
+      include: { parts: true },
+    });
+  }
+
+  async parts(
+    user_id: string,
+    seller_id: string,
+    car_id: number,
+  ): Promise<Car & { parts: Part[] }> {
+    if (user_id != seller_id) {
+      throw new HttpException(
+        {
+          status: HttpStatus.UNAUTHORIZED,
+          error: 'User_id does not match Seller_id',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+    return this.prisma.car
+      .findUnique({
+        where: {
+          seller_id: parseInt(seller_id.toString()),
+          id: parseInt(car_id.toString()),
+        },
+        include: { parts: true },
+      })
+      .then((car: (Car & { parts: Part[] }) | null) => {
+        if (!car) {
+          throw new HttpException(
+            {
+              status: HttpStatus.NOT_FOUND,
+              error: 'car not found',
+            },
+            HttpStatus.NOT_FOUND,
+          );
+        }
+        return car;
+      });
   }
 }

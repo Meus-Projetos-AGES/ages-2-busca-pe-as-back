@@ -11,11 +11,12 @@ import { UserService } from '../service/user.service';
 import { User } from '@prisma/client';
 import { UserDTO } from '../dtos/user.dto';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
+import { Public } from 'src/auth/public.decorator';
+import { Auth } from 'src/auth/auth.decorator';
 
 @Controller()
 export class UserController {
   constructor(private userService: UserService) {}
-
   @ApiOperation({ summary: 'Get all users' })
   @Get('user')
   async findAll(): Promise<User[]> {
@@ -24,6 +25,7 @@ export class UserController {
 
   @ApiOperation({ summary: 'Get a user by id' })
   @Get('user/:id')
+  @Auth('admin')
   async findOne(@Param('id') id: number): Promise<User> {
     return this.userService.findOne(id);
   }
@@ -56,6 +58,7 @@ export class UserController {
       },
     },
   })
+  @Public()
   @Post('user')
   async create(@Body() data: UserDTO): Promise<User> {
     return this.userService.create(data);
@@ -89,6 +92,7 @@ export class UserController {
       },
     },
   })
+  @Auth('admin', 'seller', 'buyer')
   @Put('user/:id')
   async update(@Param('id') id: number, @Body() data: UserDTO): Promise<User> {
     return this.userService.update(id, data);
@@ -98,6 +102,7 @@ export class UserController {
     summary: 'Delete a user',
     description: 'Set is_active to false',
   })
+  @Auth('admin', 'seller', 'buyer')
   @Delete('user/:id')
   async remove(@Param('id') id: number) {
     return this.userService.remove(id);

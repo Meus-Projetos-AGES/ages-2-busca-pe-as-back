@@ -10,7 +10,7 @@ Backend do projeto
 ```
 
 ```bash
- docker compose up -d
+ docker compose -f docker-compose.dev.yml up -d
 ```
 
 ```bash
@@ -18,5 +18,5 @@ Backend do projeto
 ```
 
 ```bash
- npm run start:dev
+ npm run dev
 ```
