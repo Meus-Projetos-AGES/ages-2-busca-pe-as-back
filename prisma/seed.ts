@@ -12,13 +12,13 @@ async function main() {
 
   await createModels();
 
-  await createCars();
+  // await createCars();
 
   await createPartStatus();
 
   await createPartTypes();
 
-  await createParts();
+  // await createParts();
 
   await createPurchaseStatus();
 
@@ -28,7 +28,7 @@ async function main() {
 
   await createPurchaseUsers();
 
-  await createPurchaseParts();
+  // await createPurchaseParts();
 }
 
 async function createRoles() {
@@ -38,9 +38,15 @@ async function createRoles() {
     create: { enumerator: 'admin' },
   });
   await prisma.role.upsert({
-    where: { id: 2, enumerator: 'default' },
+    where: { id: 2, enumerator: 'seller' },
     update: {},
-    create: { enumerator: 'default' },
+    create: { enumerator: 'seller' },
+  });
+
+  await prisma.role.upsert({
+    where: { id: 3, enumerator: 'buyer' },
+    update: {},
+    create: { enumerator: 'buyer' },
   });
 
   console.log('Roles inserted successfully');

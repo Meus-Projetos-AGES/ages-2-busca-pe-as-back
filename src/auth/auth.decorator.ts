@@ -1,3 +1,4 @@
-import { Reflector } from '@nestjs/core';
+import { SetMetadata } from '@nestjs/common';
 
-export const Auth = Reflector.createDecorator<string[]>();
+// Define o decorator Auth que aceita um array de roles
+export const Auth = (...roles: string[]) => SetMetadata('roles', roles);

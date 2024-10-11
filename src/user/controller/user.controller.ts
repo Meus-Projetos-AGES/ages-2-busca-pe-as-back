@@ -8,7 +8,7 @@ import {
   Put,
 } from '@nestjs/common';
 import { UserService } from '../service/user.service';
-import { Car, User } from '@prisma/client';
+import { User } from '@prisma/client';
 import { UserDTO } from '../dtos/user.dto';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
 import { Auth } from '../../auth/auth.decorator';
@@ -25,7 +25,7 @@ export class UserController {
 
   @ApiOperation({ summary: 'Get a user by id' })
   @Get('user/:id')
-  @Auth(['admin'])
+  @Auth('admin')
   async findOne(@Param('id') id: number): Promise<User> {
     return this.userService.findOne(id);
   }
@@ -92,6 +92,7 @@ export class UserController {
       },
     },
   })
+  @Auth('admin', 'seller', 'buyer')
   @Put('user/:id')
   async update(@Param('id') id: number, @Body() data: UserDTO): Promise<User> {
     return this.userService.update(id, data);
@@ -101,6 +102,7 @@ export class UserController {
     summary: 'Delete a user',
     description: 'Set is_active to false',
   })
+  @Auth('admin', 'seller', 'buyer')
   @Delete('user/:id')
   async remove(@Param('id') id: number) {
     return this.userService.remove(id);
