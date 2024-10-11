@@ -18,6 +18,7 @@ import { Auth } from 'src/auth/auth.decorator';
 export class UserController {
   constructor(private userService: UserService) {}
   @ApiOperation({ summary: 'Get all users' })
+  @Auth('admin')
   @Get('user')
   async findAll(): Promise<User[]> {
     return this.userService.findAll();
@@ -60,6 +61,7 @@ export class UserController {
   })
   @Public()
   @Post('user')
+  @Auth('admin')
   async create(@Body() data: UserDTO): Promise<User> {
     return this.userService.create(data);
   }
