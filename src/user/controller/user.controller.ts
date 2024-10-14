@@ -11,8 +11,8 @@ import { UserService } from '../service/user.service';
 import { User } from '@prisma/client';
 import { UserDTO } from '../dtos/user.dto';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
+import { Auth } from '../../auth/auth.decorator';
 import { Public } from 'src/auth/public.decorator';
-import { Auth } from 'src/auth/auth.decorator';
 
 @Controller()
 export class UserController {

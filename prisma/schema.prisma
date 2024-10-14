@@ -10,7 +10,7 @@ datasource db {
 // Table Role {
 //   id integer [primary key]
 //   enumerator varchar
-  
+
 //   updated_at timestamp
 //   created_at timestamp
 // }
@@ -111,13 +111,13 @@ model Seller {
   state           String   @db.VarChar(2)
   complement      String   @db.VarChar
   postal_code     String   @db.VarChar(8)
-  
+
   updated_at      DateTime @default(now()) @db.Timestamp(6)
   created_at      DateTime @default(now()) @db.Timestamp(6)
 
   user            User     @relation("SellerUser", fields: [user_id], references: [id])
   Car Car[] @relation("CarSeller")
-  
+
   @@map("Seller")
 }
 
@@ -169,7 +169,7 @@ model Buyer {
   state           String   @db.VarChar(2)
   complement      String   @db.VarChar
   postal_code     String   @db.VarChar(8)
-  
+
   updated_at      DateTime @default(now()) @db.Timestamp(6)
   created_at      DateTime @default(now()) @db.Timestamp(6)
 
@@ -181,7 +181,7 @@ model Buyer {
 // Table Brand {
 //   id integer [primary key]
 //   enumerator varchar
-  
+
 //   updated_at timestamp
 //   created_at timestamp
 // }
@@ -396,7 +396,7 @@ model PurchaseUser {
   purchase    Purchase @relation("PurchaseUser", fields: [purchase_id], references: [id])
 
   @@map("PurchaseUser")
-  
+
 }
 
 // Table PurchaseParts {
