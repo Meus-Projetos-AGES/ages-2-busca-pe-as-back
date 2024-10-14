@@ -117,6 +117,7 @@ export class SellerController {
       },
     },
   })
+  @Auth('admin')
   @Post()
   async createSeller(@Body() data: SellerDTO): Promise<Seller> {
     return this.sellerService.create(data);
@@ -132,7 +133,7 @@ export class SellerController {
   @ApiOperation({ summary: 'list parts by car' }) //consulta de estoque
   @HttpCode(200)
   @Get(':seller_id/car/:car_id/parts')
-  @Auth(['default', 'admin'])
+  @Auth('seller', 'admin')
   async ListParts(
     @Req() request: Request,
     @Param('seller_id') seller_id: string,
