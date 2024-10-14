@@ -1,8 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { UserService } from 'src/user/service/user.service';
-import { Buyer } from '@prisma/client';
+import { Buyer, Purchase } from "@prisma/client";
 import { BuyerDTO } from '../dtos/buyer.dto';
+import { Part_listDto } from "../dtos/part_list.dto";
+import { connect } from "rxjs";
 
 @Injectable()
 export class BuyerService {
@@ -40,5 +42,24 @@ export class BuyerService {
     });
 
     return buyer;
+  }
+
+  async purchase(data: Part_listDto): Promise<Purchase> {
+    const { partIds } = data;
+
+    const purchase = await this.prisma.purchase.create({
+      data:{
+        purchase_status,
+        purchase_status_id,
+        parts: {
+          connect: partIds.map((id) => ({ id })),
+        },
+      },
+      include: {
+        parts: true,
+        purchase_status: true,
+      },
+    });
+    return purchase;
   }
 }

@@ -1,11 +1,12 @@
 import { Controller, Post, Body } from '@nestjs/common';
 import { BuyerService } from '../service/buyer.service';
-import { Buyer } from '@prisma/client';
+import { Buyer, Purchase } from "@prisma/client";
 //import { BuyerDTO } from '../dtos/buyer.dto';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
 import { Auth } from '../../auth/auth.decorator';
 import { BuyerDTO } from '../dtos/buyer.dto';
 import { Public } from 'src/auth/public.decorator';
+import { Part_listDto } from "../dtos/part_list.dto";
 
 @Controller('buyer')
 export class BuyerController {
@@ -110,5 +111,10 @@ export class BuyerController {
   @Public()
   async createBuyer(@Body() data: BuyerDTO): Promise<Buyer> {
     return this.buyerService.create(data);
+  }
+
+  @Post('Purchase')
+  async purchase(@Body() data: Part_listDto): Promise<Purchase> {
+    return this.buyerService.purchase(data);
   }
 }
