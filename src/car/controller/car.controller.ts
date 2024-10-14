@@ -4,6 +4,7 @@ import { CarService } from '../service/car.service';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
 import { Brand, Model } from '@prisma/client';
 import { Auth } from 'src/auth/auth.decorator';
+import { Part } from '@prisma/client';
 
 @Controller()
 export class CarController {
@@ -82,6 +83,11 @@ export class CarController {
   @Get('brand')
   async findAll(): Promise<Brand[]> {
     return this.carService.findAllBrands();
+  }
+  @ApiOperation({ summary: 'get all parts' })
+  @Get('parts')
+  async getParts(): Promise<Part[]> {
+    return this.carService.getParts();
   }
 
   @ApiOperation({ summary: 'get all models' })
