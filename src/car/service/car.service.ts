@@ -4,9 +4,35 @@ import { CarDTO } from 'src/car/dtos/car.dto';
 import { PartDTO } from '../dtos/part.dto';
 import { HttpException, HttpStatus } from '@nestjs/common'; // Importações NestJS, se estiver usando
 import { Brand, Model } from '@prisma/client';
+import { Part } from '@prisma/client';
 
 @Injectable()
 export class CarService {
+  getParts():
+    | {
+        id: number;
+        car_id: number;
+        part_status_id: number;
+        part_type_id: number;
+        description: string;
+        price: number;
+        updated_at: Date;
+        created_at: Date;
+      }[]
+    | PromiseLike<
+        {
+          id: number;
+          car_id: number;
+          part_status_id: number;
+          part_type_id: number;
+          description: string;
+          price: number;
+          updated_at: Date;
+          created_at: Date;
+        }[]
+      > {
+    throw new Error('Method not implemented.');
+  }
   carService: any;
   constructor(private prisma: PrismaService) {}
 
@@ -80,5 +106,9 @@ export class CarService {
 
   async findAllModels(): Promise<Model[]> {
     return this.prisma.model.findMany();
+  }
+
+  async findParts(): Promise<Part[]> {
+    return this.prisma.part.findMany();
   }
 }

@@ -1,4 +1,4 @@
-import { UserDTO } from "src/user/dtos/user.dto";
+import { UserDTO } from 'src/user/dtos/user.dto';
 
 export class SellerDTO {
   user: UserDTO;
