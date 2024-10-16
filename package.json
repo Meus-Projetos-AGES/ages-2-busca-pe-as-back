@@ -9,6 +9,7 @@
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
+    "dev:db": "npx prisma generate && npx prisma migrate deploy && npx prisma db seed",
     "start:db": "npx prisma migrate deploy && npm run seed",
     "migrate:db": "npx prisma migrate dev --name init",
     "start:dev": "nest start --watch",
@@ -25,7 +26,7 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "prisma": {
-    "seed": "node dist/prisma/seed.js"
+    "seed": "ts-node prisma/seed.ts"
   },
   "dependencies": {
     "@nestjs/common": "^10.0.0",

@@ -100,7 +100,7 @@ async function createUsers() {
       email: 'buyer.user@email.com',
       password: await hash('buyer.user'),
       document_number: '12345678902',
-      role_id: 2,
+      role_id: 3,
     },
   });
 
@@ -124,7 +124,7 @@ async function createUsers() {
       email: 'other.buyer.user@email.com',
       password: 'other.buyer.user',
       document_number: '12345678905',
-      role_id: 2,
+      role_id: 3,
     },
   });
 
