@@ -2,9 +2,8 @@ import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { CarDTO } from '../dtos/car.dto';
 import { CarService } from '../service/car.service';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
-import { Brand, Model } from '@prisma/client';
+import { Brand, Model, PartType } from '@prisma/client';
 import { Auth } from 'src/auth/auth.decorator';
-import { Part } from '@prisma/client';
 
 @Controller()
 export class CarController {
@@ -81,19 +80,23 @@ export class CarController {
   @ApiOperation({ summary: 'Get all brands' })
   @Auth('seller')
   @Get('brand')
-  async findAll(): Promise<Brand[]> {
+  async findAllBrands(): Promise<Brand[]> {
     return this.carService.findAllBrands();
-  }
-  @ApiOperation({ summary: 'get all parts' })
-  @Get('parts')
-  async getParts(): Promise<Part[]> {
-    return this.carService.getParts();
   }
 
   @ApiOperation({ summary: 'get all models' })
   @Auth('seller')
-  @Get('model')
-  async getModels(): Promise<Model[]> {
-    return this.carService.findAllModels();
+  @Get('brand/:brand_id/model')
+  async getModels(
+    @Param('brand_id') brand_id: number,
+  ): Promise<Model[]> {
+    return this.carService.findAllModels(Number(brand_id));
+  }
+  
+  @ApiOperation({ summary: 'Get all parts' })
+  @Auth('seller')
+  @Get('part')
+  async findAllPartTypes(): Promise<PartType[]> {
+    return this.carService.findAllPartTypes();
   }
 }

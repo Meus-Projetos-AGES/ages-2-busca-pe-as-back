@@ -15,13 +15,9 @@ async function main() {
 
   await createModels();
 
-  // await createCars();
-
   await createPartStatus();
 
   await createPartTypes();
-
-  // await createParts();
 
   await createPurchaseStatus();
 
@@ -30,8 +26,6 @@ async function main() {
   await createPurchaseRoles();
 
   await createPurchaseUsers();
-
-  // await createPurchaseParts();
 }
 
 async function createRoles() {
