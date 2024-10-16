@@ -14,7 +14,7 @@ Backend do projeto
 ```
 
 ```bash
- npm run start:db
+ npm run dev:db
 ```
 
 ```bash
