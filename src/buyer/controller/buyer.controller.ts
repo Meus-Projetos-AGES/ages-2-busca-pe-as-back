@@ -114,6 +114,7 @@ export class BuyerController {
   }
 
   @Post('Purchase')
+  @Public() //TEMPORARIO
   async purchase(@Body() data: Part_listDto): Promise<Purchase> {
     return this.buyerService.purchase(data);
   }
