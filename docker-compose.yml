@@ -29,8 +29,8 @@ services:
     networks:
       - app-network
     # Você pode comentar a linha abaixo se não precisar acessar o banco de dados fora do Docker
-    # ports:
-    #   - "5432:5432"
+    ports:
+      - "5432:5432"
 
 volumes:
   postgres_data:
