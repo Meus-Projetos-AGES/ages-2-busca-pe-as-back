@@ -78,21 +78,19 @@ export class CarController {
   }
 
   @ApiOperation({ summary: 'Get all brands' })
-  @Auth('seller')
+  @Auth('seller', 'buyer')
   @Get('brand')
   async findAllBrands(): Promise<Brand[]> {
     return this.carService.findAllBrands();
   }
 
   @ApiOperation({ summary: 'get all models' })
-  @Auth('seller')
+  @Auth('seller', 'buyer')
   @Get('brand/:brand_id/model')
-  async getModels(
-    @Param('brand_id') brand_id: number,
-  ): Promise<Model[]> {
+  async getModels(@Param('brand_id') brand_id: number): Promise<Model[]> {
     return this.carService.findAllModels(Number(brand_id));
   }
-  
+
   @ApiOperation({ summary: 'Get all parts' })
   @Auth('seller')
   @Get('part')

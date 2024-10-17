@@ -26,6 +26,10 @@ async function main() {
   await createPurchaseRoles();
 
   await createPurchaseUsers();
+
+  // await createCars();
+
+  // await createParts();
 }
 
 async function createRoles() {
@@ -222,7 +226,7 @@ async function createCars() {
     create: {
       id: 1,
       seller_id: 3,
-      model_id: 1,
+      model_id: 1001,
       release_year: new Date('2021-01-01'),
       cost: 50000,
       purchase_date: new Date('2021-01-01'),
@@ -235,7 +239,7 @@ async function createCars() {
     create: {
       id: 2,
       seller_id: 3,
-      model_id: 2,
+      model_id: 1002,
       release_year: new Date('2021-01-01'),
       cost: 70000,
       purchase_date: new Date('2021-01-01'),
@@ -248,7 +252,7 @@ async function createCars() {
     create: {
       id: 3,
       seller_id: 3,
-      model_id: 3,
+      model_id: 1003,
       release_year: new Date('2021-01-01'),
       cost: 90000,
       purchase_date: new Date('2021-01-01'),
@@ -261,7 +265,7 @@ async function createCars() {
     create: {
       id: 4,
       seller_id: 3,
-      model_id: 4,
+      model_id: 2001,
       release_year: new Date('2021-01-01'),
       cost: 100000,
       purchase_date: new Date('2021-01-01'),
@@ -274,7 +278,7 @@ async function createCars() {
     create: {
       id: 5,
       seller_id: 5,
-      model_id: 5,
+      model_id: 2002,
       release_year: new Date('2021-01-01'),
       cost: 120000,
       purchase_date: new Date('2021-01-01'),
@@ -287,7 +291,7 @@ async function createCars() {
     create: {
       id: 6,
       seller_id: 5,
-      model_id: 6,
+      model_id: 2003,
       release_year: new Date('2021-01-01'),
       cost: 150000,
       purchase_date: new Date('2021-01-01'),
@@ -300,7 +304,7 @@ async function createCars() {
     create: {
       id: 7,
       seller_id: 5,
-      model_id: 7,
+      model_id: 56016,
       release_year: new Date('2021-01-01'),
       cost: 180000,
       purchase_date: new Date('2021-01-01'),
@@ -313,7 +317,7 @@ async function createCars() {
     create: {
       id: 8,
       seller_id: 5,
-      model_id: 8,
+      model_id: 59202,
       release_year: new Date('2021-01-01'),
       cost: 200000,
       purchase_date: new Date('2021-01-01'),
@@ -326,7 +330,7 @@ async function createCars() {
     create: {
       id: 9,
       seller_id: 5,
-      model_id: 9,
+      model_id: 163001,
       release_year: new Date('2021-01-01'),
       cost: 250000,
       purchase_date: new Date('2021-01-01'),
@@ -339,7 +343,7 @@ async function createCars() {
     create: {
       id: 10,
       seller_id: 5,
-      model_id: 10,
+      model_id: 59538,
       release_year: new Date('2021-01-01'),
       cost: 300000,
       purchase_date: new Date('2021-01-01'),

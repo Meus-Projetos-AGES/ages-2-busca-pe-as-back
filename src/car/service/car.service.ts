@@ -7,32 +7,6 @@ import { Brand, Model, PartType } from '@prisma/client';
 
 @Injectable()
 export class CarService {
-  getParts():
-    | {
-        id: number;
-        car_id: number;
-        part_status_id: number;
-        part_type_id: number;
-        description: string;
-        price: number;
-        updated_at: Date;
-        created_at: Date;
-      }[]
-    | PromiseLike<
-        {
-          id: number;
-          car_id: number;
-          part_status_id: number;
-          part_type_id: number;
-          description: string;
-          price: number;
-          updated_at: Date;
-          created_at: Date;
-        }[]
-      > {
-    throw new Error('Method not implemented.');
-  }
-  carService: any;
   constructor(private prisma: PrismaService) {}
 
   async create(seller_id: number, data: CarDTO): Promise<{ car_id: number }> {
@@ -102,7 +76,7 @@ export class CarService {
   async findAllBrands(): Promise<Brand[]> {
     return await this.prisma.brand.findMany();
   }
-  
+
   async findAllPartTypes(): Promise<PartType[]> {
     return await this.prisma.partType.findMany();
   }
@@ -110,8 +84,8 @@ export class CarService {
   async findAllModels(brand_id: number): Promise<Model[]> {
     return this.prisma.model.findMany({
       where: {
-        brand_id: brand_id
+        brand_id: brand_id,
       },
-    })
+    });
   }
 }
