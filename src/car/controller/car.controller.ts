@@ -1,13 +1,17 @@
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { CarDTO } from '../dtos/car.dto';
 import { CarService } from '../service/car.service';
+import { PartService } from 'src/part/service/part.service';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
 import { Brand, Model, PartType } from '@prisma/client';
 import { Auth } from 'src/auth/auth.decorator';
 
 @Controller()
 export class CarController {
-  constructor(private carService: CarService) {}
+  constructor(
+    private carService: CarService,
+    private partService: PartService,
+  ) {}
 
   @ApiOperation({ summary: 'Post a new car with your parts' })
   @Auth('seller')
@@ -134,6 +138,10 @@ export class CarController {
           items: {
             type: 'object',
             properties: {
+              id: {
+                type: 'number',
+                example: 1,
+              },
               part_status: {
                 type: 'string',
                 enum: ['Available', 'Unavailable'],
@@ -164,6 +172,14 @@ export class CarController {
     @Param('car_id') car_id: number,
     @Body() data: CarDTO,
   ): Promise<{ car_id: number }> {
-    return this.carService.update(Number(seller_id), Number(car_id), data);
+    const updatedCar = await this.carService.update(Number(seller_id), Number(car_id), data);
+
+    for (const part of data.parts) {
+      if (part.id !== undefined) {
+        await this.partService.updatePart(part.id, part);
+      }
+    }
+
+    return updatedCar;
   }
 }
