@@ -6,7 +6,6 @@ import { ApiBody, ApiOperation } from '@nestjs/swagger';
 import { Auth } from '../../auth/auth.decorator';
 import { BuyerDTO } from '../dtos/buyer.dto';
 import { Public } from 'src/auth/public.decorator';
-import { Part_listDto } from "../dtos/part_list.dto";
 
 @Controller('buyer')
 export class BuyerController {
@@ -113,9 +112,5 @@ export class BuyerController {
     return this.buyerService.create(data);
   }
 
-  @Post('Purchase')
-  @Public() //TEMPORARIO
-  async purchase(@Body() data: Part_listDto): Promise<Purchase> {
-    return this.buyerService.purchase(data);
-  }
+
 }
