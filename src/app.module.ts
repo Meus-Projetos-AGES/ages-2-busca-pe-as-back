@@ -10,6 +10,7 @@ import { BuyerModule } from './buyer/buyer.module';
 import { APP_GUARD } from '@nestjs/core';
 import { CarModule } from './car/car.module';
 import { AuthGuard } from './auth/auth.guard';
+import { PurchaseModule } from "./Purchase/purchase.module";
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { AuthGuard } from './auth/auth.guard';
     SellerModule,
     BuyerModule,
     CarModule,
+    PurchaseModule
   ],
   controllers: [AppController],
   providers: [

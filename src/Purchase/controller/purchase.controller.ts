@@ -9,8 +9,8 @@ import { Auth } from "../../auth/auth.decorator";
 @Controller('purchase')
 export class PurchaseController {
   constructor(private purchaseService: PurchaseService) {}
-  @Post('Purchase')
-  @Auth('buyer') //TEMPORARIO
+  @Post()
+  @Auth('buyer','seller','admin')
   async purchase(@Body() data: Part_listDto): Promise<Purchase> {
     return this.purchaseService.purchase(data);
   }

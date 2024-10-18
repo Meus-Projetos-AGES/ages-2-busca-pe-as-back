@@ -111,6 +111,4 @@ export class BuyerController {
   async createBuyer(@Body() data: BuyerDTO): Promise<Buyer> {
     return this.buyerService.create(data);
   }
-
-
 }
