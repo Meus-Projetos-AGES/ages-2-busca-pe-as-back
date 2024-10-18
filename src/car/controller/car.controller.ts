@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { CarDTO } from '../dtos/car.dto';
 import { CarService } from '../service/car.service';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
-import { Brand, Model } from '@prisma/client';
+import { Brand, Model, PartType } from '@prisma/client';
 import { Auth } from 'src/auth/auth.decorator';
 
 @Controller()
@@ -78,16 +78,23 @@ export class CarController {
   }
 
   @ApiOperation({ summary: 'Get all brands' })
-  @Auth('seller')
+  @Auth('seller', 'buyer')
   @Get('brand')
-  async findAll(): Promise<Brand[]> {
+  async findAllBrands(): Promise<Brand[]> {
     return this.carService.findAllBrands();
   }
 
   @ApiOperation({ summary: 'get all models' })
+  @Auth('seller', 'buyer')
+  @Get('brand/:brand_id/model')
+  async getModels(@Param('brand_id') brand_id: number): Promise<Model[]> {
+    return this.carService.findAllModels(Number(brand_id));
+  }
+
+  @ApiOperation({ summary: 'Get all parts' })
   @Auth('seller')
-  @Get('model')
-  async getModels(): Promise<Model[]> {
-    return this.carService.findAllModels();
+  @Get('part')
+  async findAllPartTypes(): Promise<PartType[]> {
+    return this.carService.findAllPartTypes();
   }
 }
