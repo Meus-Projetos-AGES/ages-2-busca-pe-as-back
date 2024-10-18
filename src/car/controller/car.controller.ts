@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Put } from '@nestjs/common';
 import { CarDTO } from '../dtos/car.dto';
 import { CarService } from '../service/car.service';
 import { PartService } from 'src/part/service/part.service';
@@ -166,7 +166,7 @@ export class CarController {
       },
     },
   })
-  @Post('seller/:seller_id/cars/:car_id')
+  @Put('seller/:seller_id/cars/:car_id')
   async update(
     @Param('seller_id') seller_id: number,
     @Param('car_id') car_id: number,
