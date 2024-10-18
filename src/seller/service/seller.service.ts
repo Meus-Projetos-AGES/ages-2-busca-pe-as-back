@@ -48,7 +48,14 @@ export class SellerService {
       where: {
         seller_id: parseInt(seller_id.toString()),
       },
-      include: { parts: true },
+      include: {
+        parts: true,
+        model: {
+          include: {
+            brand: true,
+          },
+        },
+      },
     });
   }
 
