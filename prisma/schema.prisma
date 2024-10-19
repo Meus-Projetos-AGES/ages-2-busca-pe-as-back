@@ -55,7 +55,6 @@ model User {
 
   Seller Seller? @relation("SellerUser")
   Buyer Buyer? @relation("BuyerUser")
-  PurchaseUser PurchaseUser[] @relation("PurchaseUser")
 
   @@map("User")
   @@unique([email])
@@ -117,6 +116,7 @@ model Seller {
 
   user            User     @relation("SellerUser", fields: [user_id], references: [id])
   Car Car[] @relation("CarSeller")
+  Purchase Purchase[]
 
   @@map("Seller")
 }
@@ -174,6 +174,7 @@ model Buyer {
   created_at      DateTime @default(now()) @db.Timestamp(6)
 
   user            User     @relation("BuyerUser", fields: [user_id], references: [id])
+  Purchase        Purchase[]
 
   @@map("Buyer")
 }
@@ -313,15 +314,15 @@ model Part {
   part_status   PartStatus @relation("PartStatusParts", fields: [part_status_id], references: [id])
   part_type     PartType @relation("PartTypeParts", fields: [part_type_id], references: [id])
 
-  purchases     Purchase[] @relation("PartPurchases")
+  purchases     Purchase[]
 
   @@map("Part")
-  PurchasePart PurchasePart[]
 }
 
 // Table PurchaseStatus {
 //   id integer [primary key]
-//   enumerator varchar
+//   enumerator varchar  purchase_status_id Int
+
 //   updated_at timestamp
 //   created_at timestamp
 // }
@@ -332,7 +333,7 @@ model PurchaseStatus {
   updated_at DateTime @default(now()) @db.Timestamp(6)
   created_at DateTime @default(now()) @db.Timestamp(6)
 
-  purchases  Purchase[] @relation("PurchaseStatusPurchases")
+  purchases  Purchase[]
 
   @@map("PurchaseStatus")
 }
@@ -347,70 +348,18 @@ model PurchaseStatus {
 
 model Purchase {
   id                Int      @id @default(autoincrement())
-  purchase_status_id Int
   description       String   @db.VarChar
   updated_at        DateTime @default(now()) @db.Timestamp(6)
   created_at        DateTime @default(now()) @db.Timestamp(6)
 
-  purchase_status   PurchaseStatus @relation("PurchaseStatusPurchases", fields: [purchase_status_id], references: [id])
-
-  parts             Part[] @relation("PartPurchases")
+  seller_id        Int
+  seller           Seller @relation(fields: [seller_id], references: [user_id])
+  buyer_id         Int
+  buyer            Buyer  @relation(fields: [buyer_id], references: [user_id])
+  part_id          Int
+  part             Part   @relation(fields: [part_id], references: [id])
+  purchase_status_id Int
+  purchase_status  PurchaseStatus @relation(fields: [purchase_status_id], references: [id])
 
   @@map("Purchase")
-  PurchaseUser PurchaseUser[] @relation("PurchaseUser")
-  PurchasePart PurchasePart[]
-}
-
-// Table PurchaseRole {
-//   id integer [primary key]
-//   enumerator varchar
-//   updated_at timestamp
-//   created_at timestamp
-// }
-
-model PurchaseRole {
-  id         Int      @id @default(autoincrement())
-  enumerator String   @db.VarChar
-  updated_at DateTime @default(now()) @db.Timestamp(6)
-  created_at DateTime @default(now()) @db.Timestamp(6)
-
-  @@map("PurchaseRole")
-}
-
-// Table PurchaseUsers {
-//   user_id integer
-//   purchase_id integer
-//   role_id integer
-//   updated_at timestamp
-//   created_at timestamp
-// }
-
-model PurchaseUser {
-  user_id     Int      @id
-  purchase_id Int
-  role_id     Int
-  updated_at  DateTime @default(now()) @db.Timestamp(6)
-  created_at  DateTime @default(now()) @db.Timestamp(6)
-
-  user        User     @relation("PurchaseUser", fields: [user_id], references: [id])
-  purchase    Purchase @relation("PurchaseUser", fields: [purchase_id], references: [id])
-
-  @@map("PurchaseUser")
-
-}
-
-// Table PurchaseParts {
-//   purchase_id integer
-//   part_id integer
-// }
-
-model PurchasePart {
-  purchase_id Int
-  part_id     Int
-
-  purchase    Purchase @relation(fields: [purchase_id], references: [id])
-  part        Part     @relation(fields: [part_id], references: [id])
-
-  @@id([purchase_id, part_id])
-  @@map("PurchasePart")
 }
