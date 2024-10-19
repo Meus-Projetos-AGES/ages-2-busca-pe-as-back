@@ -17,7 +17,7 @@ export class BuyerService {
       email: data.email,
       password: data.user.password,
       document_number: data.document_number,
-      role_id: 2,
+      role_id: 3,
     });
     const buyer = await this.prisma.buyer.create({
       data: {

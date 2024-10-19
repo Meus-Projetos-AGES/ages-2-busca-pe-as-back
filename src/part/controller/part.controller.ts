@@ -1,0 +1,27 @@
+import { Controller, Get, Query } from '@nestjs/common';
+import { PartService } from '../service/part.service';
+import { ApiOperation } from '@nestjs/swagger';
+import { Car, Model, Part, PartType } from '@prisma/client';
+import { Auth } from 'src/auth/auth.decorator';
+
+@Controller()
+export class PartController {
+  constructor(private partService: PartService) {}
+
+  @ApiOperation({ summary: 'get all parts' })
+  @Auth('buyer')
+  @Get('part/available')
+  async getParts(
+    @Query('brand_id') brand_id: number,
+    @Query('model_id') model_id: number,
+    @Query('year_from') year_from: string,
+    @Query('year_to') year_to: string,
+  ): Promise<(Part & { car: Car & { model: Model }; part_type: PartType })[]> {
+    return this.partService.findAllParts(
+      brand_id && Number(brand_id),
+      model_id && Number(model_id),
+      year_from,
+      year_to,
+    );
+  }
+}
