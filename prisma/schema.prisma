@@ -116,7 +116,7 @@ model Seller {
 
   user            User     @relation("SellerUser", fields: [user_id], references: [id])
   Car Car[] @relation("CarSeller")
-  Purchase Purchase[]
+  purchase_part PurchasePart[]
 
   @@map("Seller")
 }
@@ -174,7 +174,7 @@ model Buyer {
   created_at      DateTime @default(now()) @db.Timestamp(6)
 
   user            User     @relation("BuyerUser", fields: [user_id], references: [id])
-  Purchase        Purchase[]
+  purchase_part        PurchasePart[]
 
   @@map("Buyer")
 }
@@ -314,8 +314,7 @@ model Part {
   part_status   PartStatus @relation("PartStatusParts", fields: [part_status_id], references: [id])
   part_type     PartType @relation("PartTypeParts", fields: [part_type_id], references: [id])
 
-  purchases     Purchase[]
-
+  purchase_part     PurchasePart? @relation("PartPurchasePart")
   @@map("Part")
 }
 
@@ -326,17 +325,6 @@ model Part {
 //   updated_at timestamp
 //   created_at timestamp
 // }
-
-model PurchaseStatus {
-  id         Int      @id @default(autoincrement())
-  enumerator String   @db.VarChar
-  updated_at DateTime @default(now()) @db.Timestamp(6)
-  created_at DateTime @default(now()) @db.Timestamp(6)
-
-  purchases  Purchase[]
-
-  @@map("PurchaseStatus")
-}
 
 // Table Purchase {
 //   id integer [primary key]
@@ -352,14 +340,21 @@ model Purchase {
   updated_at        DateTime @default(now()) @db.Timestamp(6)
   created_at        DateTime @default(now()) @db.Timestamp(6)
 
+  purchase_parts    PurchasePart[]
+  @@map("Purchase")
+}
+
+model PurchasePart {
+  purchase_id Int
+
   seller_id        Int
   seller           Seller @relation(fields: [seller_id], references: [user_id])
   buyer_id         Int
   buyer            Buyer  @relation(fields: [buyer_id], references: [user_id])
-  part_id          Int
-  part             Part   @relation(fields: [part_id], references: [id])
-  purchase_status_id Int
-  purchase_status  PurchaseStatus @relation(fields: [purchase_status_id], references: [id])
+  part_id          Int    @unique
+  part             Part   @relation("PartPurchasePart", fields: [part_id], references: [id])
 
-  @@map("Purchase")
+  purchase    Purchase @relation(fields: [purchase_id], references: [id])
+
+  @@id([purchase_id, part_id])
 }
