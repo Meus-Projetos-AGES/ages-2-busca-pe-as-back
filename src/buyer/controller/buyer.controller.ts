@@ -2,12 +2,13 @@ import { Controller, Post, Body } from '@nestjs/common';
 import { BuyerService } from '../service/buyer.service';
 import { Buyer } from '@prisma/client';
 //import { BuyerDTO } from '../dtos/buyer.dto';
-import { ApiBody, ApiOperation } from '@nestjs/swagger';
+import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Auth } from '../../auth/auth.decorator';
 import { BuyerDTO } from '../dtos/buyer.dto';
 import { Public } from 'src/auth/public.decorator';
 
 @Controller('buyer')
+@ApiTags('Buyer')
 export class BuyerController {
   constructor(private buyerService: BuyerService) {}
   @ApiOperation({ summary: 'Create a new buyer' })

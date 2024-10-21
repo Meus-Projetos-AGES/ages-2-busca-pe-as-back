@@ -11,11 +11,12 @@ import {
 import { SellerService } from '../service/seller.service';
 import { Car, Part, Seller } from '@prisma/client';
 import { SellerDTO } from '../dtos/seller.dto';
-import { ApiBody, ApiOperation } from '@nestjs/swagger';
+import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Auth } from '../../auth/auth.decorator';
 import { Request } from 'express';
 
 @Controller('seller')
+@ApiTags('Seller')
 export class SellerController {
   constructor(private sellerService: SellerService) {}
 
