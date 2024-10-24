@@ -3,7 +3,7 @@ import { PurchaseService } from '../service/purchase.service';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
 import { Purchase } from '@prisma/client';
 import { Public } from '../../auth/public.decorator';
-import { PurchaseDto } from '../dtos/part_list.dto';
+import { PurchaseDto } from '../dtos/purchase.dto';
 import { Auth } from '../../auth/auth.decorator';
 import { Request } from 'express';
 
@@ -11,7 +11,7 @@ import { Request } from 'express';
 export class PurchaseController {
   constructor(private purchaseService: PurchaseService) {}
   @Post()
-  @Auth('buyer', 'seller', 'admin')
+  @Auth('buyer')
   async purchase(
     @Body() data: PurchaseDto,
     @Req() request: Request,

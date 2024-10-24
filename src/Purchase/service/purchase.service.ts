@@ -1,8 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
-import { Purchase, Part } from '@prisma/client';
-import { Part_listDto } from '../dtos/part_list.dto';
-import { connect } from 'rxjs';
+import { Purchase } from '@prisma/client';
+import { PurchaseDto } from '../dtos/purchase.dto';
 
 @Injectable()
 export class PurchaseService {
@@ -10,14 +9,20 @@ export class PurchaseService {
   constructor(private prisma: PrismaService) {}
 
   async purchase(
-    data: Part_listDto,
+    data: PurchaseDto,
     buyer_id: string,
-    role_id: string,
+    //role_id: string,
   ): Promise<Purchase> {
-    const { purchase_status_id, description, partIds } = data;
-
+    const { description, partIds } = data;
+    console.log("buyer: " + buyer_id);
     const partList = partIds.map((part) => part.id);
+    const buyerExists = await this.prisma.buyer.findUnique({
+      where: { user_id: parseInt(buyer_id) },
+    });
 
+    if (!buyerExists) {
+      throw new NotFoundException('The specified buyer does not exist.');
+    }
     const existingParts = await this.prisma.part.findMany({
       where: { id: { in: partList } },
       select: {
@@ -36,21 +41,28 @@ export class PurchaseService {
       );
     }
 
-    //connect: partList.map((id) => ({ id })),
     const purchase = await this.prisma.purchase.create({
       data: {
-        purchase_status_id,
+        //purchase_status_id,
         description,
-        PurchasePart: {
+        purchase_parts: {
           create: existingParts.map((part) => ({
-            seller_id: part.car.seller_id,
-            buyer_id: buyer_id,
-            part_id: part.id,
+            seller: {
+              connect: { user_id: part.car.seller_id },
+            },
+            buyer: {
+              connect: {
+                user_id: parseInt(buyer_id),
+              },
+            },
+            part: {
+              connect: { id: part.id },
+            },
           })),
         },
       },
       include: {
-        PurchasePart: true,
+        purchase_parts: true,
       },
     });
     return purchase;
