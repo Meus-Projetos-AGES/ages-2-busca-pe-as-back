@@ -19,9 +19,9 @@ async function main() {
 
   await createPartTypes();
 
-  // await createCars();
+  await createCars();
 
-  // await createParts();
+  await createParts();
 }
 
 async function createRoles() {
