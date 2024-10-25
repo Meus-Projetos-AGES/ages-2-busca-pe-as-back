@@ -1,4 +1,4 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Put, Query } from '@nestjs/common';
 import { PartService } from '../service/part.service';
 import { ApiOperation } from '@nestjs/swagger';
 import { Car, Model, Part, PartType } from '@prisma/client';
@@ -23,5 +23,15 @@ export class PartController {
       year_from,
       year_to,
     );
+  }
+
+  @ApiOperation({ summary: 'update part' })
+  @Auth('seller')
+  @Put('part/:id')
+  async updatePart(
+    @Param('id') id: number,
+    @Body() part: Part,
+  ): Promise<Part> {
+    return this.partService.updatePart(id, part);
   }
 }

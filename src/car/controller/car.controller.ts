@@ -174,12 +174,6 @@ export class CarController {
   ): Promise<{ car_id: number }> {
     const updatedCar = await this.carService.update(Number(seller_id), Number(car_id), data);
 
-    for (const part of data.parts) {
-      if (part.id !== undefined) {
-        await this.partService.updatePart(part.id, part);
-      }
-    }
-
     return updatedCar;
   }
 }
