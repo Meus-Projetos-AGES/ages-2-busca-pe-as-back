@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 
 import { SellerService } from '../service/seller.service';
-import { Car, Part, Seller } from '@prisma/client';
+import { Car, Part, PurchasePart, Seller } from '@prisma/client';
 import { SellerDTO } from '../dtos/seller.dto';
 import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Auth } from '../../auth/auth.decorator';
@@ -142,5 +142,15 @@ export class SellerController {
     @Param('car_id') car_id: number,
   ): Promise<Car & { parts: Part[] }> {
     return this.sellerService.parts(request.user.id, seller_id, car_id);
+  }
+  @ApiOperation({ summary: 'list parts by car' }) //consulta de estoque
+  @HttpCode(200)
+  @Get(':seller_id/purchases')
+  @Auth('seller', 'admin')
+  async ListPurchases(
+    @Req() request: Request,
+    @Param('seller_id') seller_id: string,
+  ): Promise<PurchasePart[]> {
+    return this.sellerService.listPurchases(request.user.id, seller_id);
   }
 }
