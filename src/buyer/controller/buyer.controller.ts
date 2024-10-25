@@ -1,14 +1,13 @@
 import { Controller, Post, Body } from '@nestjs/common';
 import { BuyerService } from '../service/buyer.service';
-import { Buyer, Purchase } from '@prisma/client';
+import { Buyer } from '@prisma/client';
 //import { BuyerDTO } from '../dtos/buyer.dto';
 import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
-//import { Auth } from '../../auth/auth.decorator';
+import { Auth } from '../../auth/auth.decorator';
 import { BuyerDTO } from '../dtos/buyer.dto';
 import { Public } from 'src/auth/public.decorator';
 
 @Controller('buyer')
-@Public()
 @ApiTags('Buyer')
 export class BuyerController {
   constructor(private buyerService: BuyerService) {}
@@ -112,5 +111,12 @@ export class BuyerController {
   @Public()
   async createBuyer(@Body() data: BuyerDTO): Promise<Buyer> {
     return this.buyerService.create(data);
+  }
+
+  @ApiOperation({ summary: 'Get all buyer purcheases' })
+  @Get(':buyer_id/purchases')
+  @Auth('buyer', 'admin')
+  async getBuyerPurchases(@Param('buyer_id') buyer_id: string): Promise<any> {
+    return this.buyerService.getBuyerPurchases(buyer_id);
   }
 }
