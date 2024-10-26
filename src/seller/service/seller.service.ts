@@ -58,7 +58,7 @@ export class SellerService {
       },
     });
 
-    if ( cars.length === 0) {
+    if (cars.length === 0) {
       throw new HttpException('no cars found', HttpStatus.NOT_FOUND);
     }
     return cars;
@@ -100,7 +100,10 @@ export class SellerService {
       });
   }
 
-  async listPurchases(user_id: string, seller_id: string): Promise<PurchasePart[]> {
+  async listPurchases(
+    user_id: string,
+    seller_id: string,
+  ): Promise<PurchasePart[]> {
     if (user_id != seller_id) {
       throw new HttpException(
         {
@@ -114,9 +117,6 @@ export class SellerService {
       where: {
         seller_id: parseInt(seller_id.toString()),
       },
-      include: { purchase: {
-
-        } },
     });
     if (!purchaseParts) {
       throw new HttpException(

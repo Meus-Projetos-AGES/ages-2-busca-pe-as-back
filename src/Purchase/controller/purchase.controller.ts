@@ -1,8 +1,14 @@
-import { Body, Controller, HttpCode, Post, Req } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  HttpCode,
+  Param,
+  Post,
+  Put,
+  Req,
+} from '@nestjs/common';
 import { PurchaseService } from '../service/purchase.service';
-import { ApiBody, ApiOperation } from '@nestjs/swagger';
-import { Purchase } from '@prisma/client';
-import { Public } from '../../auth/public.decorator';
+import { Part, Purchase } from '@prisma/client';
 import { PurchaseDto } from '../dtos/purchase.dto';
 import { Auth } from '../../auth/auth.decorator';
 import { Request } from 'express';
@@ -17,9 +23,15 @@ export class PurchaseController {
     @Body() data: PurchaseDto,
     @Req() request: Request,
   ): Promise<Purchase> {
-    return this.purchaseService.purchase(
-      data,
-      request.user.id,
-    );
+    return this.purchaseService.purchase(data, request.user.id);
+  }
+
+  @Put(':purchase_id/update_purchase')
+  @HttpCode(200)
+  async update_status(
+    @Req() request: Request,
+    @Param('purchase_id') purchase_id: number,
+  ): Promise<Part[]> {
+    return this.purchaseService.update(purchase_id);
   }
 }
