@@ -19,7 +19,6 @@ export class PurchaseController {
     return this.purchaseService.purchase(
       data,
       request.user.id,
-      //request.user.role,
     );
   }
 }
