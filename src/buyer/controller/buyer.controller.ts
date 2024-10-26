@@ -1,4 +1,4 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import { Controller, Post, Body, Param, Get } from '@nestjs/common';
 import { BuyerService } from '../service/buyer.service';
 import { Buyer } from '@prisma/client';
 //import { BuyerDTO } from '../dtos/buyer.dto';

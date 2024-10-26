@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
-import { Purchase } from '@prisma/client';
+import { Part, Purchase } from '@prisma/client';
 import { PurchaseDto } from '../dtos/purchase.dto';
 
 @Injectable()
@@ -8,13 +8,8 @@ export class PurchaseService {
   PurchaseService: any;
   constructor(private prisma: PrismaService) {}
 
-  async purchase(
-    data: PurchaseDto,
-    buyer_id: string,
-    //role_id: string,
-  ): Promise<Purchase> {
+  async purchase(data: PurchaseDto, buyer_id: string): Promise<Purchase> {
     const { description, partIds } = data;
-    console.log("buyer: " + buyer_id);
     const partList = partIds.map((part) => part.id);
     const buyerExists = await this.prisma.buyer.findUnique({
       where: { user_id: parseInt(buyer_id) },
@@ -66,5 +61,30 @@ export class PurchaseService {
       },
     });
     return purchase;
+  }
+  async update(purchase_id: number): Promise<Part[]> {
+    const purchase = await this.prisma.purchase.findUnique({
+      where: { id: purchase_id },
+    });
+    if (!purchase) {
+      throw new NotFoundException(
+        'The purchase does not exist in the database',
+      );
+    }
+    // Update the status of all parts associated with the purchase
+    const updatedParts = await this.prisma.part.updateMany({
+      where: {
+        purchase_part: {
+          some: {
+            purchase_id: purchase_id,
+          },
+        },
+      },
+      data: {
+        part_status_id: 1,
+      },
+    });
+
+    return updatedParts;
   }
 }

@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { UserService } from 'src/user/service/user.service';
 import { Buyer, Purchase } from '@prisma/client';
@@ -40,30 +40,5 @@ export class BuyerService {
     });
 
     return buyer;
-  }
-
-  async getBuyerPurchases(buyer_id: string) {
-    return this.prisma.purchase.findMany({
-      where: {
-        buyer_id: parseInt(buyer_id.toString()),
-      },
-      include: {
-        purchase_parts: {
-          include: {
-            part: {
-              include: {
-                part_status: true,
-                car: {
-                  include: {
-                    model: true,
-                  },
-                },
-                part_type: true,
-              },
-            },
-          },
-        },
-      },
-    });
   }
 }
