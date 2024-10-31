@@ -8,10 +8,7 @@ export class PurchaseService {
   PurchaseService: any;
   constructor(private prisma: PrismaService) {}
 
-  async purchase(
-    data: PurchaseDto,
-    buyer_id: string,
-  ): Promise<Purchase> {
+  async purchase(data: PurchaseDto, buyer_id: string): Promise<Purchase> {
     const { description, partIds } = data;
     const partList = partIds.map((part) => part.id);
     const buyerExists = await this.prisma.buyer.findUnique({
