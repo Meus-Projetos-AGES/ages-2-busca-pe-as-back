@@ -118,6 +118,9 @@ export class SellerService {
       where: {
         seller_id: parseInt(seller_id.toString()),
       },
+      include: {
+
+      }
       //include: { purchase: true },
     });
     if (!purchaseParts) {

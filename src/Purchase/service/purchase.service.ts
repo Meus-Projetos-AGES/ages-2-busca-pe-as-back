@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
-import { Part, Prisma, Purchase } from '@prisma/client';
+import { Prisma, Purchase } from '@prisma/client';
 import { PurchaseDto } from '../dtos/purchase.dto';
 
 @Injectable()
@@ -41,7 +41,7 @@ export class PurchaseService {
         description,
         buyer: {
           connect: {
-            user_id: parseInt(buyer_id),
+            user_id: parseInt(buyer_id.toString()),
           },
         },
         purchase_parts: {
@@ -72,7 +72,7 @@ export class PurchaseService {
       );
     }
     const partIds = await this.prisma.purchasePart.findMany({
-      where: { purchase_id: purchase_id },
+      where: { purchase_id: parseInt(purchase_id.toString()) },
       select: { part_id: true },
     });
 
