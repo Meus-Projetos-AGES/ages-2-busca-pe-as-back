@@ -38,7 +38,6 @@ export class PurchaseService {
 
     const purchase = await this.prisma.purchase.create({
       data: {
-        //purchase_status_id,
         description,
         purchase_parts: {
           create: existingParts.map((part) => ({
