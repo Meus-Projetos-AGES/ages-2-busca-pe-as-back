@@ -1,7 +1,7 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { UserService } from 'src/user/service/user.service';
-import { Car, Part, Seller } from '@prisma/client';
+import { Car, Part, PurchasePart, Seller } from '@prisma/client';
 import { SellerDTO } from '../dtos/seller.dto';
 
 @Injectable()
@@ -118,7 +118,7 @@ export class SellerService {
       where: {
         seller_id: parseInt(seller_id.toString()),
       },
-      include: { buyer: true },
+      //include: { purchase: true },
     });
     if (!purchaseParts) {
       throw new HttpException(

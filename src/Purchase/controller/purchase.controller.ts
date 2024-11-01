@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { PurchaseService } from '../service/purchase.service';
 import { ApiBody, ApiOperation } from '@nestjs/swagger';
-import { Part, Purchase } from '@prisma/client';
+import { Part, Prisma, Purchase } from '@prisma/client';
 import { Public } from '../../auth/public.decorator';
 import { PurchaseDto } from '../dtos/purchase.dto';
 import { Auth } from '../../auth/auth.decorator';
@@ -28,11 +28,13 @@ export class PurchaseController {
   }
 
   @Put(':purchase_id/update_purchase')
+  @Auth('buyer')
   @HttpCode(200)
   async update_status(
     @Req() request: Request,
     @Param('purchase_id') purchase_id: number,
-  ): Promise<Part[]> {
+  ): Promise<Prisma.BatchPayload> {
+    //temporario
     return this.purchaseService.update(purchase_id);
   }
 }
