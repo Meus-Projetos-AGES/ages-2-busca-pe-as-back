@@ -17,9 +17,6 @@ export class PurchaseController {
     @Body() data: PurchaseDto,
     @Req() request: Request,
   ): Promise<Purchase> {
-    return this.purchaseService.purchase(
-      data,
-      request.user.id,
-    );
+    return this.purchaseService.purchase(data, request.user.id);
   }
 }

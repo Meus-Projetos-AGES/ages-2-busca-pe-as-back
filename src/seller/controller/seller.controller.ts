@@ -153,4 +153,30 @@ export class SellerController {
   ): Promise<PurchasePart[]> {
     return this.sellerService.listPurchases(request.user.id, seller_id);
   }
+
+
+  @ApiOperation({ summary: 'computes total revenue' }) //consulta de estoque
+  @HttpCode(200)
+  @Get(':id/revenue/:ano')
+  @Auth('seller')
+  async revenue(
+    @Param('id') id: number,
+    @Param('ano') ano: number,
+    @Req() request: Request,
+  ): Promise<number[]> {
+    return this.sellerService.revenue(id, request.user.id, ano);
+  }
+  /*
+  @ApiOperation({ summary: 'computes total spending' }) //consulta de estoque
+  @HttpCode(200)
+  @Get(':id/spending/:ano')
+  @Auth('seller')
+  async spending(
+    @Param('id') id: number,
+    @Param('ano') ano: number,
+  ): Promise<number> {
+    return this.sellerService.spending(id);
+  }
+
+ */
 }

@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
-import { Purchase } from '@prisma/client';
+import { Prisma, Purchase } from '@prisma/client';
 import { PurchaseDto } from '../dtos/purchase.dto';
 
 @Injectable()
@@ -39,15 +39,15 @@ export class PurchaseService {
     const purchase = await this.prisma.purchase.create({
       data: {
         description,
+        buyer: {
+          connect: {
+            user_id: parseInt(buyer_id.toString()),
+          },
+        },
         purchase_parts: {
           create: existingParts.map((part) => ({
             seller: {
               connect: { user_id: part.car.seller_id },
-            },
-            buyer: {
-              connect: {
-                user_id: parseInt(buyer_id),
-              },
             },
             part: {
               connect: { id: part.id },
