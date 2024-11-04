@@ -11,6 +11,7 @@ import { Request } from 'express';
 export class PurchaseController {
   constructor(private purchaseService: PurchaseService) {}
   @Post()
+  @HttpCode(200)
   @Auth('buyer')
   async purchase(
     @Body() data: PurchaseDto,
