@@ -154,7 +154,6 @@ export class SellerController {
     return this.sellerService.listPurchases(request.user.id, seller_id);
   }
 
-
   @ApiOperation({ summary: 'computes total revenue' }) //consulta de estoque
   @HttpCode(200)
   @Get(':id/revenue/:ano')
@@ -178,6 +177,4 @@ export class SellerController {
   ): Promise<number[]> {
     return this.sellerService.spending(id, request.user.id, ano);
   }
-
-
 }

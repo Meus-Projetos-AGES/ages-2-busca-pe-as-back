@@ -58,7 +58,7 @@ export class SellerService {
       },
     });
 
-    if ( cars.length === 0) {
+    if (cars.length === 0) {
       throw new HttpException('no cars found', HttpStatus.NOT_FOUND);
     }
     return cars;
@@ -100,7 +100,10 @@ export class SellerService {
       });
   }
 
-  async listPurchases(user_id: string, seller_id: string): Promise<PurchasePart[]> {
+  async listPurchases(
+    user_id: string,
+    seller_id: string,
+  ): Promise<PurchasePart[]> {
     if (user_id != seller_id) {
       throw new HttpException(
         {
@@ -114,9 +117,7 @@ export class SellerService {
       where: {
         seller_id: parseInt(seller_id.toString()),
       },
-      include: { purchase: {
-
-        } },
+      include: { purchase: {} },
     });
     if (!purchaseParts) {
       throw new HttpException(
@@ -127,7 +128,20 @@ export class SellerService {
     return purchaseParts;
   }
 
-  async spending(id: number, seller_id: string, ano: number): Promise<number[]> {
+  async spending(
+    id: number,
+    seller_id: string,
+    ano: number,
+  ): Promise<number[]> {
+    if (id != parseInt(seller_id.toString())) {
+      throw new HttpException(
+        {
+          status: HttpStatus.UNAUTHORIZED,
+          error: 'User_id does not match Seller_id',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
     const year = Array(12).fill(0);
     const seller_cars = await this.prisma.car.findMany({
       where: {
@@ -149,6 +163,15 @@ export class SellerService {
   }
 
   async revenue(id: number, seller_id: string, ano: number): Promise<number[]> {
+    if (id != parseInt(seller_id.toString())) {
+      throw new HttpException(
+        {
+          status: HttpStatus.UNAUTHORIZED,
+          error: 'User_id does not match Seller_id',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
     const year = Array(12).fill(0);
     const seller_parts = await this.prisma.part.findMany({
       where: {
@@ -171,7 +194,4 @@ export class SellerService {
     }
     return year;
   }
-
-
-
 }
