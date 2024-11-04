@@ -127,7 +127,7 @@ export class SellerController {
   @ApiOperation({ summary: 'list cars' }) //consulta de estoque
   @HttpCode(200)
   @Get(':id/cars')
-  @Auth('admin')
+  @Auth('admin', 'seller')
   async ListCars(@Param('id') id: number): Promise<Car[]> {
     return this.sellerService.stock(id);
   }

@@ -21,7 +21,6 @@ export class UserController {
   @ApiOperation({ summary: 'Get all users' })
   @Auth('admin')
   @Get('user')
-  @Auth('admin')
   async findAll(): Promise<User[]> {
     return this.userService.findAll();
   }
