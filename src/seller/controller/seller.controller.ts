@@ -166,7 +166,7 @@ export class SellerController {
   ): Promise<number[]> {
     return this.sellerService.revenue(id, request.user.id, ano);
   }
-  /*
+
   @ApiOperation({ summary: 'computes total spending' }) //consulta de estoque
   @HttpCode(200)
   @Get(':id/spending/:ano')
@@ -174,9 +174,10 @@ export class SellerController {
   async spending(
     @Param('id') id: number,
     @Param('ano') ano: number,
-  ): Promise<number> {
-    return this.sellerService.spending(id);
+    @Req() request: Request,
+  ): Promise<number[]> {
+    return this.sellerService.spending(id, request.user.id, ano);
   }
 
- */
+
 }
