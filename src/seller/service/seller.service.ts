@@ -44,8 +44,7 @@ export class SellerService {
     return seller;
   }
   async stock(seller_id: number): Promise<Car[]> {
-    console.log('seller_id', seller_id);
-    const cars = this.prisma.car.findMany({
+    return this.prisma.car.findMany({
       where: {
         seller_id: parseInt(seller_id.toString()),
       },
@@ -58,11 +57,6 @@ export class SellerService {
         },
       },
     });
-
-    if (!cars) {
-      throw new HttpException('no cars found', HttpStatus.NOT_FOUND);
-    }
-    return cars;
   }
 
   async parts(
@@ -118,6 +112,8 @@ export class SellerService {
       where: {
         seller_id: parseInt(seller_id.toString()),
       },
+      include: {},
+      //include: { purchase: true },
     });
     if (!purchaseParts) {
       throw new HttpException(
