@@ -1,11 +1,10 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import { Controller, Post, Body, Get, Param } from '@nestjs/common';
 import { BuyerService } from '../service/buyer.service';
 import { Buyer } from '@prisma/client';
 import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Auth } from '../../auth/auth.decorator';
 import { BuyerDTO } from '../dtos/buyer.dto';
 import { Public } from 'src/auth/public.decorator';
-import { Auth } from 'src/auth/auth.decorator';
 
 @Controller('buyer')
 @ApiTags('Buyer')

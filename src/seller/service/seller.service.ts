@@ -1,7 +1,7 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { UserService } from 'src/user/service/user.service';
-import { Car, Part, Seller } from '@prisma/client';
+import { Car, Part, PurchasePart, Seller } from '@prisma/client';
 import { SellerDTO } from '../dtos/seller.dto';
 
 @Injectable()
@@ -44,7 +44,7 @@ export class SellerService {
     return seller;
   }
   async stock(seller_id: number): Promise<Car[]> {
-    return this.prisma.car.findMany({
+    const cars = await this.prisma.car.findMany({
       where: {
         seller_id: parseInt(seller_id.toString()),
       },
@@ -58,7 +58,7 @@ export class SellerService {
       },
     });
 
-    if (cars.length === 0) {
+    if ( cars.length === 0) {
       throw new HttpException('no cars found', HttpStatus.NOT_FOUND);
     }
     return cars;
@@ -114,7 +114,9 @@ export class SellerService {
       where: {
         seller_id: parseInt(seller_id.toString()),
       },
-      include: { buyer: true },
+      include: { purchase: {
+
+        } },
     });
     if (!purchaseParts) {
       throw new HttpException(
