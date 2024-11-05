@@ -77,11 +77,6 @@ export class SellerService {
         },
       },
     });
-
-    if (cars.length === 0) {
-      throw new HttpException('no cars found', HttpStatus.NOT_FOUND);
-    }
-    return cars;
   }
 
   async parts(

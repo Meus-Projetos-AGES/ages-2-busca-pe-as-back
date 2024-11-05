@@ -18,7 +18,7 @@ export class PartController {
     @Query('year_from') year_from: string,
     @Query('year_to') year_to: string,
   ): Promise<(Part & { car: Car & { model: Model }; part_type: PartType })[]> {
-    return this.partService.findAllParts(
+    return await this.partService.findAllParts(
       brand_id && Number(brand_id),
       model_id && Number(model_id),
       year_from,
