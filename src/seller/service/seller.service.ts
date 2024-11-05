@@ -1,7 +1,7 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { UserService } from 'src/user/service/user.service';
-import { Car, Part, Seller } from '@prisma/client';
+import { Car, Part, PurchasePart, Seller } from '@prisma/client';
 import { SellerDTO } from '../dtos/seller.dto';
 
 @Injectable()
@@ -77,6 +77,11 @@ export class SellerService {
         },
       },
     });
+
+    if (cars.length === 0) {
+      throw new HttpException('no cars found', HttpStatus.NOT_FOUND);
+    }
+    return cars;
   }
 
   async parts(
@@ -113,5 +118,33 @@ export class SellerService {
         }
         return car;
       });
+  }
+
+  async listPurchases(
+    user_id: string,
+    seller_id: string,
+  ): Promise<PurchasePart[]> {
+    if (user_id != seller_id) {
+      throw new HttpException(
+        {
+          status: HttpStatus.UNAUTHORIZED,
+          error: 'User_id does not match Seller_id',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+    const purchaseParts = await this.prisma.purchasePart.findMany({
+      where: {
+        seller_id: parseInt(seller_id.toString()),
+      },
+      include: { purchase: {} },
+    });
+    if (!purchaseParts) {
+      throw new HttpException(
+        { error: 'Purchase not found' },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+    return purchaseParts;
   }
 }
