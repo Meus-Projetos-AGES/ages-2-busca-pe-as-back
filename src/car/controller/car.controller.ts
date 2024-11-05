@@ -141,7 +141,7 @@ export class CarController {
     @Param('car_id') car_id: number,
     @Body() data: CarDTO,
   ): Promise<{ car_id: number }> {
-    const updatedCar = await this.carService.updateCar(Number(seller_id), Number(car_id), data);
+    const updatedCar = await this.carService.update(Number(seller_id), Number(car_id), data);
 
     return updatedCar;
   }
