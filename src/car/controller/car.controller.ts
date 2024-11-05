@@ -10,7 +10,6 @@ import { Auth } from 'src/auth/auth.decorator';
 export class CarController {
   constructor(
     private carService: CarService,
-    private partService: PartService,
   ) {}
 
   @ApiOperation({ summary: 'Post a new car with your parts' })
@@ -133,36 +132,6 @@ export class CarController {
           type: 'string',
           example: '17/08/2024',
         },
-        parts: {
-          type: 'array',
-          items: {
-            type: 'object',
-            properties: {
-              id: {
-                type: 'number',
-                example: 1,
-              },
-              part_status: {
-                type: 'string',
-                enum: ['Available', 'Unavailable'],
-                example: 'Available',
-              },
-              part_type: {
-                type: 'number',
-                enum: ['1', '2', '3'],
-                example: '1',
-              },
-              description: {
-                type: 'string',
-                example: 'Em bom estado',
-              },
-              price: {
-                type: 'number',
-                example: '310',
-              },
-            },
-          },
-        },
       },
     },
   })
@@ -172,7 +141,7 @@ export class CarController {
     @Param('car_id') car_id: number,
     @Body() data: CarDTO,
   ): Promise<{ car_id: number }> {
-    const updatedCar = await this.carService.update(Number(seller_id), Number(car_id), data);
+    const updatedCar = await this.carService.updateCar(Number(seller_id), Number(car_id), data);
 
     return updatedCar;
   }
