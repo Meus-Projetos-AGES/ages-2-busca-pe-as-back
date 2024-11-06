@@ -44,11 +44,6 @@ export class PurchaseService {
           },
         },
         description,
-        buyer: {
-          connect: {
-            user_id: parseInt(buyer_id.toString()),
-          },
-        },
         purchase_parts: {
           create: existingParts.map((part) => ({
             seller: {
