@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
-import { Prisma, Purchase } from '@prisma/client';
+import { Purchase } from '@prisma/client';
 import { PurchaseDto } from '../dtos/purchase.dto';
 
 @Injectable()

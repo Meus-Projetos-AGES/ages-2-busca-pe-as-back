@@ -41,7 +41,7 @@ export class BuyerService {
 
     return buyer;
   }
-  /*
+
   async getBuyerPurchases(buyer_id: string) {
     return this.prisma.purchase.findMany({
       where: {
@@ -66,6 +66,4 @@ export class BuyerService {
       },
     });
   }
-
- */
 }

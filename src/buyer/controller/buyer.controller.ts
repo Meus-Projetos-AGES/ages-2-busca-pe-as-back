@@ -112,13 +112,11 @@ export class BuyerController {
   async createBuyer(@Body() data: BuyerDTO): Promise<Buyer> {
     return this.buyerService.create(data);
   }
-  /*
+
   @ApiOperation({ summary: 'Get all buyer purchases' })
   @Get(':buyer_id/purchases')
   @Auth('buyer', 'admin')
   async getBuyerPurchases(@Param('buyer_id') buyer_id: string): Promise<any> {
     return this.buyerService.getBuyerPurchases(buyer_id);
   }
-
- */
 }
