@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { Car, Model, Part, PartType } from '@prisma/client';
 import { parseYearStringToDate } from 'src/utils/date_handlers';
@@ -36,5 +36,25 @@ export class PartService {
         part_type: true,
       },
     });
+  }
+
+  async updatePart(part_id: number, data: Partial<Part>): Promise<Part> {
+    try {
+      const updatedPart = await this.prisma.part.update({
+        where: { id: part_id },
+        data: {
+          part_status_id: data.part_status_id,
+          part_type_id: data.part_type_id,
+          description: data.description,
+          price: data.price,
+        },
+      });
+      return updatedPart;
+    } catch (error) {
+      throw new HttpException(
+        { error: error.message, message: 'Erro ao atualizar peça' },
+        HttpStatus.BAD_REQUEST,
+      );
+    }
   }
 }
