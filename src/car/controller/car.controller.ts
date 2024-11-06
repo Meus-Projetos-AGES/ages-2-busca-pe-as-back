@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Put } from '@nestjs/common';
 import { CarDTO } from '../dtos/car.dto';
 import { CarService } from '../service/car.service';
 import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
@@ -8,7 +8,9 @@ import { Auth } from 'src/auth/auth.decorator';
 @Controller()
 @ApiTags('Car')
 export class CarController {
-  constructor(private carService: CarService) {}
+  constructor(
+    private carService: CarService,
+  ) {}
 
   @ApiOperation({ summary: 'Post a new car with your parts' })
   @Auth('seller')
@@ -97,5 +99,50 @@ export class CarController {
   @Get('part')
   async findAllPartTypes(): Promise<PartType[]> {
     return this.carService.findAllPartTypes();
+  }
+
+  @ApiOperation({ summary: 'Update an existing car' })
+  @Auth('seller')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        model: {
+          type: 'object',
+          properties: {
+            enumerator: {
+              type: 'string',
+              example: 'Mustang',
+            },
+            brand: {
+              type: 'string',
+              example: 'Ford',
+            },
+          },
+        },
+        release_year: {
+          type: 'string',
+          example: '2021',
+        },
+        cost: {
+          type: 'number',
+          example: '12000',
+        },
+        purchase_date: {
+          type: 'string',
+          example: '17/08/2024',
+        },
+      },
+    },
+  })
+  @Put('seller/:seller_id/cars/:car_id')
+  async update(
+    @Param('seller_id') seller_id: number,
+    @Param('car_id') car_id: number,
+    @Body() data: CarDTO,
+  ): Promise<{ car_id: number }> {
+    const updatedCar = await this.carService.update(Number(seller_id), Number(car_id), data);
+
+    return updatedCar;
   }
 }

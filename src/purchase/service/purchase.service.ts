@@ -38,6 +38,11 @@ export class PurchaseService {
 
     const purchase = await this.prisma.purchase.create({
       data: {
+        buyer: {
+          connect: {
+            user_id: parseInt(buyer_id),
+          },
+        },
         description,
         buyer: {
           connect: {

@@ -6,6 +6,7 @@ import {
   Param,
   HttpCode,
   Req,
+  Query,
 } from '@nestjs/common';
 
 import { SellerService } from '../service/seller.service';
@@ -124,12 +125,20 @@ export class SellerController {
     return this.sellerService.create(data);
   }
 
-  @ApiOperation({ summary: 'list cars' }) //consulta de estoque
+  @ApiOperation({ summary: 'List cars' })
   @HttpCode(200)
   @Get(':id/cars')
   @Auth('admin', 'seller')
-  async ListCars(@Param('id') id: number): Promise<Car[]> {
-    return this.sellerService.stock(id);
+  async listCars(
+    @Param('id') id: number,
+    @Query('status') status?: string | string[],
+  ): Promise<Car[]> {
+    const statuses = status
+      ? Array.isArray(status)
+        ? status
+        : [status]
+      : null;
+    return this.sellerService.stock(id, statuses);
   }
 
   @ApiOperation({ summary: 'list parts by car' }) //consulta de estoque
