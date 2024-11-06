@@ -1,11 +1,12 @@
 import { Body, Controller, Get, Param, Post, Put, Query } from '@nestjs/common';
 import { PartService } from '../service/part.service';
-import { ApiOperation } from '@nestjs/swagger';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Car, Model, Part, PartType } from '@prisma/client';
 import { Auth } from 'src/auth/auth.decorator';
 import { PartDTO } from 'src/car/dtos/part.dto';
 
 @Controller()
+@ApiTags('Part')
 export class PartController {
   constructor(private partService: PartService) {}
 
@@ -18,7 +19,7 @@ export class PartController {
     @Query('year_from') year_from: string,
     @Query('year_to') year_to: string,
   ): Promise<(Part & { car: Car & { model: Model }; part_type: PartType })[]> {
-    return this.partService.findAllParts(
+    return await this.partService.findAllParts(
       brand_id && Number(brand_id),
       model_id && Number(model_id),
       year_from,

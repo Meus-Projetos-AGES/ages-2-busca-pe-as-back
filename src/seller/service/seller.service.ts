@@ -1,7 +1,7 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { UserService } from 'src/user/service/user.service';
-import { Car, Part, Seller } from '@prisma/client';
+import { Car, Part, PurchasePart, Seller } from '@prisma/client';
 import { SellerDTO } from '../dtos/seller.dto';
 
 @Injectable()
@@ -43,10 +43,30 @@ export class SellerService {
 
     return seller;
   }
-  async stock(seller_id: number): Promise<Car[]> {
+
+  async stock(seller_id: number, statuses?: string[] | null): Promise<Car[]> {
     return this.prisma.car.findMany({
       where: {
         seller_id: parseInt(seller_id.toString()),
+        ...(statuses
+          ? {
+              parts: {
+                every: {
+                  part_status: {
+                    enumerator: { in: statuses },
+                  },
+                },
+              },
+            }
+          : {
+              parts: {
+                some: {
+                  part_status: {
+                    enumerator: { notIn: ['sold'] },
+                  },
+                },
+              },
+            }),
       },
       include: {
         parts: true,
@@ -93,5 +113,33 @@ export class SellerService {
         }
         return car;
       });
+  }
+
+  async listPurchases(
+    user_id: string,
+    seller_id: string,
+  ): Promise<PurchasePart[]> {
+    if (user_id != seller_id) {
+      throw new HttpException(
+        {
+          status: HttpStatus.UNAUTHORIZED,
+          error: 'User_id does not match Seller_id',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+    const purchaseParts = await this.prisma.purchasePart.findMany({
+      where: {
+        seller_id: parseInt(seller_id.toString()),
+      },
+      include: { purchase: {} },
+    });
+    if (!purchaseParts) {
+      throw new HttpException(
+        { error: 'Purchase not found' },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+    return purchaseParts;
   }
 }
