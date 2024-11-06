@@ -1,12 +1,12 @@
 import { Body, Controller, Get, Param, Post, Put } from '@nestjs/common';
 import { CarDTO } from '../dtos/car.dto';
 import { CarService } from '../service/car.service';
-import { PartService } from 'src/part/service/part.service';
-import { ApiBody, ApiOperation } from '@nestjs/swagger';
+import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Brand, Model, PartType } from '@prisma/client';
 import { Auth } from 'src/auth/auth.decorator';
 
 @Controller()
+@ApiTags('Car')
 export class CarController {
   constructor(
     private carService: CarService,

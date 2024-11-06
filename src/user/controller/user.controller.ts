@@ -10,11 +10,12 @@ import {
 import { UserService } from '../service/user.service';
 import { User } from '@prisma/client';
 import { UserDTO } from '../dtos/user.dto';
-import { ApiBody, ApiOperation } from '@nestjs/swagger';
+import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Auth } from '../../auth/auth.decorator';
 import { Public } from 'src/auth/public.decorator';
 
 @Controller()
+@ApiTags("User")
 export class UserController {
   constructor(private userService: UserService) {}
   @ApiOperation({ summary: 'Get all users' })
