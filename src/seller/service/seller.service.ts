@@ -142,4 +142,71 @@ export class SellerService {
     }
     return purchaseParts;
   }
+
+  async spending(
+    id: number,
+    seller_id: string,
+    ano: number,
+  ): Promise<number[]> {
+    if (id != parseInt(seller_id.toString())) {
+      throw new HttpException(
+        {
+          status: HttpStatus.UNAUTHORIZED,
+          error: 'User_id does not match Seller_id',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+    const year = Array(12).fill(0);
+    const seller_cars = await this.prisma.car.findMany({
+      where: {
+        updated_at: {
+          gte: new Date(ano, 1, 1),
+          lte: new Date(ano, 12, 31),
+        },
+        seller_id: parseInt(seller_id.toString()),
+      },
+    });
+    for (let i = 1; i < 13; i++) {
+      for (const sellerCar of seller_cars) {
+        if (sellerCar.updated_at.getMonth() == i) {
+          year[i] += sellerCar.cost;
+        }
+      }
+    }
+    return year;
+  }
+
+  async revenue(id: number, seller_id: string, ano: number): Promise<number[]> {
+    if (id != parseInt(seller_id.toString())) {
+      throw new HttpException(
+        {
+          status: HttpStatus.UNAUTHORIZED,
+          error: 'User_id does not match Seller_id',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+    const year = Array(12).fill(0);
+    const seller_parts = await this.prisma.part.findMany({
+      where: {
+        updated_at: {
+          gte: new Date(ano, 1, 1),
+          lte: new Date(ano, 12, 31),
+        },
+        car: {
+          seller_id: parseInt(seller_id.toString()),
+        },
+        part_status_id: 2,
+      },
+    });
+    for (let i = 1; i < 13; i++) {
+      for (const sellerPart of seller_parts) {
+        if (sellerPart.updated_at.getMonth() == i) {
+          year[i] += sellerPart.price;
+        }
+      }
+    }
+    return year;
+  }
 }

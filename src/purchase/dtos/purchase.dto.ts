@@ -1,4 +1,3 @@
-
 class PartDto {
   id: number;
 }
