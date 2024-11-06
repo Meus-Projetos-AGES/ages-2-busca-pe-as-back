@@ -2,6 +2,7 @@ import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { Car, Model, Part, PartType } from '@prisma/client';
 import { parseYearStringToDate } from 'src/utils/date_handlers';
+import { PartDTO } from 'src/car/dtos/part.dto';
 
 @Injectable()
 export class PartService {
@@ -53,6 +54,26 @@ export class PartService {
     } catch (error) {
       throw new HttpException(
         { error: error.message, message: 'Erro ao atualizar peça' },
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+  }
+
+  async createPart(data: PartDTO): Promise<Part> {
+    try {
+      const newPart = await this.prisma.part.create({
+        data: {
+          car_id: data.car_id,
+          part_status_id: 1,
+          part_type_id: data.part_type_id,
+          description: data.description,
+          price: data.price,
+        },
+      });
+      return newPart;
+    } catch (error) {
+      throw new HttpException(
+        { error: error.message, message: 'Erro ao criar peça' },
         HttpStatus.BAD_REQUEST,
       );
     }

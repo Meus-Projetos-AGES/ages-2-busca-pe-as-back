@@ -1,8 +1,9 @@
-import { Body, Controller, Get, Param, Put, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Put, Query } from '@nestjs/common';
 import { PartService } from '../service/part.service';
 import { ApiOperation } from '@nestjs/swagger';
 import { Car, Model, Part, PartType } from '@prisma/client';
 import { Auth } from 'src/auth/auth.decorator';
+import { PartDTO } from 'src/car/dtos/part.dto';
 
 @Controller()
 export class PartController {
@@ -33,5 +34,14 @@ export class PartController {
     @Body() part: Part,
   ): Promise<Part> {
     return this.partService.updatePart(id, part);
+  }
+
+  @ApiOperation({ summary: 'create part' })
+  @Auth('seller')
+  @Post('part')
+  async createPart(
+    @Body() part: PartDTO,
+  ): Promise<Part> {
+    return this.partService.createPart(part);
   }
 }
