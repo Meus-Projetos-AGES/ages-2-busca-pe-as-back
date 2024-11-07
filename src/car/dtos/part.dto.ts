@@ -4,7 +4,7 @@ import { PartTypeDTO } from "./part-type.dto";
 export class PartDTO {
     id?: number;
     car_id: number;
-    part_status_id?: number;
+    part_status_id: number;
     part_type_id: number;
     description: string;
     price: number;
