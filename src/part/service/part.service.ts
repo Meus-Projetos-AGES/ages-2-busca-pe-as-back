@@ -40,6 +40,7 @@ export class PartService {
   }
 
   async updatePart(part_id: number, data: Partial<Part>): Promise<Part> {
+    part_id = Number(part_id);
     try {
       const updatedPart = await this.prisma.part.update({
         where: { id: part_id },
