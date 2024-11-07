@@ -128,11 +128,33 @@ export class SellerService {
         HttpStatus.NOT_FOUND,
       );
     }
+    
     const purchaseParts = await this.prisma.purchasePart.findMany({
       where: {
-        seller_id: parseInt(seller_id.toString()),
+        seller_id: parseInt(seller_id.toString())
       },
-      include: { purchase: {} },
+      include: {
+        part: {
+          include: {
+            part_status: true,
+            car: {
+              include: {
+                model: {
+                  include: {
+                    brand: true,
+                  },
+                },
+              },
+            },
+            part_type: true,
+          },
+        },
+        purchase: {
+          include: {
+            buyer: true,
+          },
+        },
+      },
     });
     if (!purchaseParts) {
       throw new HttpException(

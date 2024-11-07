@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
-import { Prisma, Purchase } from '@prisma/client';
+import { Part, Purchase } from '@prisma/client';
 import { PurchaseDto } from '../dtos/purchase.dto';
 
 @Injectable()
@@ -9,7 +9,7 @@ export class PurchaseService {
   constructor(private prisma: PrismaService) {}
 
   async purchase(data: PurchaseDto, buyer_id: string): Promise<Purchase> {
-    const { description, partIds } = data;
+    const { partIds } = data;
     const partList = partIds.map((part) => part.id);
     const buyerExists = await this.prisma.buyer.findUnique({
       where: { user_id: parseInt(buyer_id) },
@@ -43,12 +43,7 @@ export class PurchaseService {
             user_id: parseInt(buyer_id),
           },
         },
-        description,
-        buyer: {
-          connect: {
-            user_id: parseInt(buyer_id.toString()),
-          },
-        },
+        description: 'Total do pedido',
         purchase_parts: {
           create: existingParts.map((part) => ({
             seller: {
@@ -64,35 +59,39 @@ export class PurchaseService {
         purchase_parts: true,
       },
     });
+    
+    existingParts.forEach(async (part) => {
+      await this.prisma.part.update({
+        where: { id: part.id },
+        data: {
+          part_status_id: 2,
+        },
+      });
+    }
+    );
+    
     return purchase;
   }
 
-  async update(purchase_id: number): Promise<Prisma.BatchPayload> {
-    const purchase = await this.prisma.purchase.findUnique({
-      where: { id: parseInt(purchase_id.toString()) },
-    });
-    if (!purchase) {
-      throw new NotFoundException(
-        'The purchase does not exist in the database',
-      );
-    }
-    const partIds = await this.prisma.purchasePart.findMany({
-      where: { purchase_id: parseInt(purchase_id.toString()) },
-      select: { part_id: true },
-    });
-
-    const partIdArray = partIds.map((p) => p.part_id);
-
-    if (partIdArray.length === 0) {
-      throw new NotFoundException('Not parts registered to this purchase');
-    }
-
-    const updatedParts = await this.prisma.part.updateMany({
+  async update(part_id: string): Promise<Part> {
+    
+    const purchasePartExists = await this.prisma.purchasePart.findFirst({
       where: {
-        id: { in: partIdArray },
+        part_id: parseInt(part_id),
+      },
+    });
+    
+    if (!purchasePartExists) {
+      throw new NotFoundException('The specified part does not exist.');
+    }
+    
+    const updatedParts = await this.prisma.part.update({
+      where: {
+        id: parseInt(part_id),
       },
       data: {
-        part_status_id: 2,
+        part_status_id: 3,
+        updated_at: new Date(),
       },
     });
 
