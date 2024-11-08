@@ -51,7 +51,7 @@ export class PartController {
   @Put('part/:id/delete')
   async deletePart(
     @Param('id') id: number,
-  ): Promise<Part> {
+  ): Promise<void> {
     return this.partService.deletePart(id);
   }
 }

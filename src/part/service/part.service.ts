@@ -83,7 +83,7 @@ export class PartService {
   async deletePart(part_id: number): Promise<void> {
     part_id = Number(part_id);
     try {
-      await this.prisma.part.delete({
+      const deletedPart = await this.prisma.part.delete({
         where: { id: part_id },
       });
     } catch (error) {
