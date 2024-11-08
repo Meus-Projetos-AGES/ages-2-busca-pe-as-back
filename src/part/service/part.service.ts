@@ -79,4 +79,18 @@ export class PartService {
       );
     }
   }
+
+  async deletePart(part_id: number): Promise<void> {
+    part_id = Number(part_id);
+    try {
+      await this.prisma.part.delete({
+        where: { id: part_id },
+      });
+    } catch (error) {
+      throw new HttpException(
+        { error: error.message, message: 'Erro ao deletar peça' },
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+  }
 }

@@ -45,4 +45,13 @@ export class PartController {
   ): Promise<Part> {
     return this.partService.createPart(part);
   }
+
+  @ApiOperation({ summary: 'delete part by id' })
+  @Auth('seller')
+  @Put('part/:id/delete')
+  async deletePart(
+    @Param('id') id: number,
+  ): Promise<Part> {
+    return this.partService.deletePart(id);
+  }
 }
