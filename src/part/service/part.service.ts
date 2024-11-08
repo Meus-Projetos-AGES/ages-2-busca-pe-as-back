@@ -83,13 +83,24 @@ export class PartService {
   async deletePart(part_id: number): Promise<void> {
     part_id = Number(part_id);
     try {
-      const deletedPart = await this.prisma.part.delete({
-        where: { id: part_id },
+      const purchasePart = await this.prisma.purchasePart.findMany({
+        where: { part_id: part_id },
+      });
+
+      if (purchasePart) {
+        throw new HttpException(
+          { message: 'Pedidos em aberto' },
+          HttpStatus.BAD_REQUEST,
+        );
+      }
+
+      await this.prisma.part.delete({
+      where: { id: part_id },
       });
     } catch (error) {
       throw new HttpException(
-        { error: error.message, message: 'Erro ao deletar peça' },
-        HttpStatus.BAD_REQUEST,
+      { error: error.message, message: 'Erro ao deletar peça' },
+      HttpStatus.BAD_REQUEST,
       );
     }
   }
