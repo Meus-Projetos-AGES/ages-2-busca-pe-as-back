@@ -99,7 +99,28 @@ export class SellerService {
           seller_id: parseInt(seller_id.toString()),
           id: parseInt(car_id.toString()),
         },
-        include: { parts: true },
+        include: { 
+          parts: {
+            include: {
+              part_status: true,
+              car: {
+                include: {
+                  model: {
+                    include: {
+                      brand: true,
+                    },
+                  },
+                },
+              },
+              part_type: true,
+            },
+          },
+          model: {
+            include: {
+              brand: true,
+            },
+          },
+        },
       })
       .then((car: (Car & { parts: Part[] }) | null) => {
         if (!car) {
