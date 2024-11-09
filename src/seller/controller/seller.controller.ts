@@ -120,6 +120,11 @@ export class SellerController {
     },
   })
   @Auth('admin')
+  @Get('all')
+  async list_sellers(): Promise<Seller[]> {
+    return this.sellerService.findAllsellers();
+  }
+  @Auth('admin')
   @Post()
   async createSeller(@Body() data: SellerDTO): Promise<Seller> {
     return this.sellerService.create(data);
