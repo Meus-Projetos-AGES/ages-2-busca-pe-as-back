@@ -120,7 +120,7 @@ export class SellerController {
     },
   })
   @Auth('admin')
-  @Get('all')
+  @Get('')
   async list_sellers(): Promise<Seller[]> {
     return this.sellerService.findAllsellers();
   }
