@@ -1,7 +1,7 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { UserService } from 'src/user/service/user.service';
-import { Car, Part, PurchasePart, Seller } from '@prisma/client';
+import { Car, Part, Purchase, PurchasePart, Seller } from '@prisma/client';
 import { SellerDTO } from '../dtos/seller.dto';
 
 @Injectable()
@@ -99,7 +99,7 @@ export class SellerService {
           seller_id: parseInt(seller_id.toString()),
           id: parseInt(car_id.toString()),
         },
-        include: { 
+        include: {
           parts: {
             include: {
               part_status: true,
@@ -149,7 +149,7 @@ export class SellerService {
         HttpStatus.NOT_FOUND,
       );
     }
-    
+
     const purchaseParts = await this.prisma.purchasePart.findMany({
       where: {
         seller_id: parseInt(seller_id.toString())
@@ -251,5 +251,54 @@ export class SellerService {
       }
     }
     return year;
+  }
+
+  async delete_purchase(part_id: number, seller_id: string): Promise<PurchasePart> {
+    const target_purchase_part = await this.prisma.purchasePart.findUnique({
+      where:{
+        part_id: parseInt(String(part_id)),
+      },
+    })
+    if (!target_purchase_part){
+      throw new HttpException(
+        {
+          status: HttpStatus.NOT_FOUND,
+          error: 'Purchase not found',
+        },
+        HttpStatus.NOT_FOUND,
+      );}
+    if (target_purchase_part.seller_id != parseInt(seller_id)) {
+      throw new HttpException(
+        {
+          status: HttpStatus.UNAUTHORIZED,
+          error: 'Part does not belong to this seller',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+
+
+
+    //deixar a peça disponivel denovo
+    const target_part = await this.prisma.part.update({
+      where:{
+        id: target_purchase_part.part_id,
+      },
+      data:{
+        part_status_id: 1, //altera a peça para "disponivel
+      }
+    });
+
+    //pode deixar o fantasma existir até o buyer ver que foi cancelado????????
+    // talvez depois deleta todas purchase_parts as quais a respectiva parte tem status 1
+    await this.prisma.purchasePart.delete({
+      where:{
+        part_id:target_purchase_part.part_id,//deleta
+      }
+    })
+
+
+
+    return target_purchase_part;
   }
 }

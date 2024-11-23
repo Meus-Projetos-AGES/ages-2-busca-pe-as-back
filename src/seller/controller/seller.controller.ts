@@ -6,11 +6,11 @@ import {
   Param,
   HttpCode,
   Req,
-  Query,
+  Query, Delete,
 } from '@nestjs/common';
 
 import { SellerService } from '../service/seller.service';
-import { Car, Part, PurchasePart, Seller } from '@prisma/client';
+import { Car, Part, Purchase, PurchasePart, Seller } from '@prisma/client';
 import { SellerDTO } from '../dtos/seller.dto';
 import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Auth } from '../../auth/auth.decorator';
@@ -185,5 +185,17 @@ export class SellerController {
     @Req() request: Request,
   ): Promise<number[]> {
     return this.sellerService.spending(id, request.user.id, ano);
+  }
+
+
+  @ApiOperation({ summary: 'deletes the specified purchase' }) //consulta de estoque
+  @HttpCode(200)
+  @Delete(':part_id/delete_purchase')
+  @Auth('seller')
+  async delete_purchase(
+    @Param('part_id') id: number,
+    @Req() request: Request,
+  ): Promise<PurchasePart> {
+    return await this.sellerService.delete_purchase(id, request.user.id,);
   }
 }
