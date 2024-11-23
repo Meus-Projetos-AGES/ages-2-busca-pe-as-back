@@ -256,4 +256,24 @@ export class SellerService {
   async findAllsellers(): Promise<Seller[]> {
     return await this.prisma.seller.findMany();
   }
+
+  async findById(id: number): Promise<Seller> {
+    const seller = await this.prisma.seller.findUnique({
+      where: {
+        user_id: Number(id),
+      },
+    });
+
+    if (!seller) {
+      throw new HttpException(
+        {
+          status: HttpStatus.NOT_FOUND,
+          error: 'Seller not found',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+
+    return seller;
+  }
 }

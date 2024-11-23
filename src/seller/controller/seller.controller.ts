@@ -191,4 +191,12 @@ export class SellerController {
   ): Promise<number[]> {
     return this.sellerService.spending(id, request.user.id, ano);
   }
+
+  @ApiOperation({ summary: 'Get seller by ID' })
+  @HttpCode(200)
+  @Get(':id')
+  @Auth('admin', 'seller')
+  async getSellerById(@Param('id') id: number): Promise<Seller> {
+    return this.sellerService.findById(id);
+  }
 }
