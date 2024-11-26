@@ -6,7 +6,8 @@ import {
   Param,
   HttpCode,
   Req,
-  Query, Delete,
+  Query,
+  Delete,
 } from '@nestjs/common';
 
 import { SellerService } from '../service/seller.service';
@@ -187,7 +188,6 @@ export class SellerController {
     return this.sellerService.spending(id, request.user.id, ano);
   }
 
-
   @ApiOperation({ summary: 'deletes the specified purchase' }) //consulta de estoque
   @HttpCode(200)
   @Delete(':part_id/delete_purchase')
@@ -196,6 +196,6 @@ export class SellerController {
     @Param('part_id') id: number,
     @Req() request: Request,
   ): Promise<PurchasePart> {
-    return await this.sellerService.delete_purchase(id, request.user.id,);
+    return await this.sellerService.delete_purchase(id, request.user.id);
   }
 }

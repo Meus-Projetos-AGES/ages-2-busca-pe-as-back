@@ -152,7 +152,7 @@ export class SellerService {
 
     const purchaseParts = await this.prisma.purchasePart.findMany({
       where: {
-        seller_id: parseInt(seller_id.toString())
+        seller_id: parseInt(seller_id.toString()),
       },
       include: {
         part: {
@@ -253,20 +253,24 @@ export class SellerService {
     return year;
   }
 
-  async delete_purchase(part_id: number, seller_id: string): Promise<PurchasePart> {
+  async delete_purchase(
+    part_id: number,
+    seller_id: string,
+  ): Promise<PurchasePart> {
     const target_purchase_part = await this.prisma.purchasePart.findUnique({
-      where:{
+      where: {
         part_id: parseInt(String(part_id)),
       },
-    })
-    if (!target_purchase_part){
+    });
+    if (!target_purchase_part) {
       throw new HttpException(
         {
           status: HttpStatus.NOT_FOUND,
           error: 'Purchase not found',
         },
         HttpStatus.NOT_FOUND,
-      );}
+      );
+    }
     if (target_purchase_part.seller_id != parseInt(seller_id)) {
       throw new HttpException(
         {
@@ -277,27 +281,30 @@ export class SellerService {
       );
     }
 
-
-
     //deixar a peça disponivel denovo
     const target_part = await this.prisma.part.update({
-      where:{
+      where: {
         id: target_purchase_part.part_id,
       },
-      data:{
+      data: {
         part_status_id: 1, //altera a peça para "disponivel
-      }
+      },
     });
 
     //pode deixar o fantasma existir até o buyer ver que foi cancelado????????
     // talvez depois deleta todas purchase_parts as quais a respectiva parte tem status 1
     await this.prisma.purchasePart.delete({
-      where:{
-        part_id:target_purchase_part.part_id,//deleta
-      }
-    })
+      where: {
+        part_id: target_purchase_part.part_id, //deleta
+      },
+    });
 
-
+  this.prisma.canceled_purchase_part.create({
+    data:{
+     part_id: target_purchase_part.part_id,
+     purchase_id: target_purchase_part.purchase_id,
+    }
+  })
 
     return target_purchase_part;
   }

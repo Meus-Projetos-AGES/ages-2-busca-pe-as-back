@@ -29,9 +29,7 @@ export class PurchaseController {
   @Put(':part_id/update_purchase')
   @Auth('seller')
   @HttpCode(200)
-  async update_status(
-    @Param('part_id') part_id: string,
-  ): Promise<Part> {
+  async update_status(@Param('part_id') part_id: string): Promise<Part> {
     return this.purchaseService.update(part_id);
   }
 }
