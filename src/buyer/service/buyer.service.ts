@@ -43,7 +43,7 @@ export class BuyerService {
   }
 
   async getBuyerPurchases(buyer_id: string) {
-    return this.prisma.purchase.findMany({
+    const purchases  = await this.prisma.purchase.findMany({
       where: {
         buyer_id: parseInt(buyer_id.toString()),
       },
@@ -65,5 +65,18 @@ export class BuyerService {
         },
       },
     });
+    const purchaseWithCanceled = purchases.map(async purchase => {
+      const canceled = await this.prisma.canceled_purchase_part.findMany({
+        where:{
+          purchase_id: purchase.id,
+        }
+      })
+
+      return {
+        ...purchase,
+        canceled: canceled,
+      }
+    })
+    return purchaseWithCanceled
   }
 }
