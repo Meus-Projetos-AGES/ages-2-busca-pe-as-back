@@ -95,7 +95,7 @@ export class CarController {
   }
 
   @ApiOperation({ summary: 'Get all parts' })
-  @Auth('seller')
+  @Auth('seller', 'buyer')
   @Get('part')
   async findAllPartTypes(): Promise<PartType[]> {
     return this.carService.findAllPartTypes();
