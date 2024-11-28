@@ -299,12 +299,12 @@ export class SellerService {
       },
     });
 
-  this.prisma.canceled_purchase_part.create({
-    data:{
-     part_id: target_purchase_part.part_id,
-     purchase_id: target_purchase_part.purchase_id,
-    }
-  })
+    await this.prisma.canceled_purchase_part.create({
+      data:{
+      part_id: target_purchase_part.part_id,
+      purchase_id: target_purchase_part.purchase_id,
+      }
+    })
 
     return target_purchase_part;
   }
