@@ -16,12 +16,14 @@ export class PartController {
   async getParts(
     @Query('brand_id') brand_id: number,
     @Query('model_id') model_id: number,
+    @Query('part_type_id') part_type_id: number,
     @Query('year_from') year_from: string,
     @Query('year_to') year_to: string,
   ): Promise<(Part & { car: Car & { model: Model }; part_type: PartType })[]> {
     return await this.partService.findAllParts(
       brand_id && Number(brand_id),
       model_id && Number(model_id),
+      part_type_id && Number(part_type_id),
       year_from,
       year_to,
     );

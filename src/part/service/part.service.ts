@@ -11,12 +11,14 @@ export class PartService {
   async findAllParts(
     brand_id: number | undefined,
     model_id: number | undefined,
+    part_type_id: number | undefined,
     year_from: string | undefined,
     year_to: string | undefined,
   ): Promise<(Part & { car: Car & { model: Model }; part_type: PartType })[]> {
     return await this.prisma.part.findMany({
       where: {
         part_status_id: 1,
+        part_type_id: part_type_id ?? undefined,
         car: {
           model: {
             brand_id: brand_id ?? undefined,
