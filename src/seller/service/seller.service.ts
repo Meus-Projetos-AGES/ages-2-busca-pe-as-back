@@ -240,7 +240,7 @@ export class SellerService {
         car: {
           seller_id: parseInt(seller_id.toString()),
         },
-        part_status_id: 2,
+        part_status_id: 3,
       },
     });
     for (let i = 1; i < 13; i++) {
