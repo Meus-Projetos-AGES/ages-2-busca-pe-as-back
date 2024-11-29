@@ -99,7 +99,7 @@ export class SellerService {
           seller_id: parseInt(seller_id.toString()),
           id: parseInt(car_id.toString()),
         },
-        include: { 
+        include: {
           parts: {
             include: {
               part_status: true,
@@ -149,7 +149,7 @@ export class SellerService {
         HttpStatus.NOT_FOUND,
       );
     }
-    
+
     const purchaseParts = await this.prisma.purchasePart.findMany({
       where: {
         seller_id: parseInt(seller_id.toString())
@@ -240,7 +240,7 @@ export class SellerService {
         car: {
           seller_id: parseInt(seller_id.toString()),
         },
-        part_status_id: 2,
+        part_status_id: 3,
       },
     });
     for (let i = 1; i < 13; i++) {
