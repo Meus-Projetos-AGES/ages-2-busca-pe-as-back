@@ -1,7 +1,7 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/shared/prisma/prisma.service';
 import { UserService } from 'src/user/service/user.service';
-import { Car, Part, Purchase, PurchasePart, Seller } from '@prisma/client';
+import { Car, Part, PurchasePart, Seller } from '@prisma/client';
 import { SellerDTO } from '../dtos/seller.dto';
 
 @Injectable()
@@ -253,6 +253,29 @@ export class SellerService {
     return year;
   }
 
+  async findAllsellers(): Promise<Seller[]> {
+    return await this.prisma.seller.findMany();
+  }
+
+  async findById(id: number): Promise<Seller> {
+    const seller = await this.prisma.seller.findUnique({
+      where: {
+        user_id: Number(id),
+      },
+    });
+
+    if (!seller) {
+      throw new HttpException(
+        {
+          status: HttpStatus.NOT_FOUND,
+          error: 'Seller not found',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+    return seller;
+  }
+
   async delete_purchase(
     part_id: number,
     seller_id: string,
@@ -275,14 +298,14 @@ export class SellerService {
       throw new HttpException(
         {
           status: HttpStatus.UNAUTHORIZED,
-          error: 'Part does not belong to this seller',
+          error: 'User_id does not match Seller_id',
         },
         HttpStatus.NOT_FOUND,
       );
     }
 
     //deixar a peça disponivel denovo
-    const target_part = await this.prisma.part.update({
+    await this.prisma.part.update({
       where: {
         id: target_purchase_part.part_id,
       },
@@ -300,11 +323,11 @@ export class SellerService {
     });
 
     await this.prisma.canceled_purchase_part.create({
-      data:{
-      part_id: target_purchase_part.part_id,
-      purchase_id: target_purchase_part.purchase_id,
-      }
-    })
+      data: {
+        part_id: target_purchase_part.part_id,
+        purchase_id: target_purchase_part.purchase_id,
+      },
+    });
 
     return target_purchase_part;
   }

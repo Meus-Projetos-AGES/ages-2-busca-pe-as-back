@@ -121,6 +121,11 @@ export class SellerController {
     },
   })
   @Auth('admin')
+  @Get('')
+  async list_sellers(): Promise<Seller[]> {
+    return this.sellerService.findAllsellers();
+  }
+  @Auth('admin')
   @Post()
   async createSeller(@Body() data: SellerDTO): Promise<Seller> {
     return this.sellerService.create(data);
@@ -197,5 +202,13 @@ export class SellerController {
     @Req() request: Request,
   ): Promise<PurchasePart> {
     return await this.sellerService.delete_purchase(id, request.user.id);
+  }
+  
+  @ApiOperation({ summary: 'Get seller by ID' })
+  @HttpCode(200)
+  @Get(':id')
+  @Auth('admin', 'seller')
+  async getSellerById(@Param('id') id: number): Promise<Seller> {
+    return this.sellerService.findById(id);
   }
 }
