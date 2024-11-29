@@ -15,7 +15,7 @@ import { Auth } from '../../auth/auth.decorator';
 import { Public } from 'src/auth/public.decorator';
 
 @Controller()
-@ApiTags("User")
+@ApiTags('User')
 export class UserController {
   constructor(private userService: UserService) {}
   @ApiOperation({ summary: 'Get all users' })

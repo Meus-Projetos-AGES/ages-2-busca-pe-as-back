@@ -86,8 +86,8 @@ export class PartService {
       const purchasePart = await this.prisma.purchasePart.findMany({
         where: { part_id: part_id },
       });
-
-      if (purchasePart) {
+      
+      if (purchasePart.length > 0) {
         throw new HttpException(
           { message: 'Pedidos em aberto' },
           HttpStatus.BAD_REQUEST,
@@ -95,8 +95,9 @@ export class PartService {
       }
 
       await this.prisma.part.delete({
-      where: { id: part_id },
+        where: { id: part_id },
       });
+      
     } catch (error) {
       throw new HttpException(
       { error: error.message, message: 'Erro ao deletar peça' },
