@@ -7,10 +7,11 @@ import {
   HttpCode,
   Req,
   Query,
+  Delete,
 } from '@nestjs/common';
 
 import { SellerService } from '../service/seller.service';
-import { Car, Part, PurchasePart, Seller } from '@prisma/client';
+import { Car, Part, Purchase, PurchasePart, Seller } from '@prisma/client';
 import { SellerDTO } from '../dtos/seller.dto';
 import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Auth } from '../../auth/auth.decorator';
@@ -120,6 +121,11 @@ export class SellerController {
     },
   })
   @Auth('admin')
+  @Get('')
+  async list_sellers(): Promise<Seller[]> {
+    return this.sellerService.findAllsellers();
+  }
+  @Auth('admin')
   @Post()
   async createSeller(@Body() data: SellerDTO): Promise<Seller> {
     return this.sellerService.create(data);
@@ -166,7 +172,7 @@ export class SellerController {
   @ApiOperation({ summary: 'computes total revenue' }) //consulta de estoque
   @HttpCode(200)
   @Get(':id/revenue/:ano')
-  @Auth('seller')
+  @Auth('seller', 'admin')
   async revenue(
     @Param('id') id: number,
     @Param('ano') ano: number,
@@ -178,12 +184,31 @@ export class SellerController {
   @ApiOperation({ summary: 'computes total spending' }) //consulta de estoque
   @HttpCode(200)
   @Get(':id/spending/:ano')
-  @Auth('seller')
+  @Auth('seller', 'admin')
   async spending(
     @Param('id') id: number,
     @Param('ano') ano: number,
     @Req() request: Request,
   ): Promise<number[]> {
     return this.sellerService.spending(id, request.user.id, ano);
+  }
+
+  @ApiOperation({ summary: 'deletes the specified purchase' }) //consulta de estoque
+  @HttpCode(200)
+  @Delete(':part_id/delete_purchase')
+  @Auth('seller', 'admin')
+  async delete_purchase(
+    @Param('part_id') id: number,
+    @Req() request: Request,
+  ): Promise<PurchasePart> {
+    return await this.sellerService.delete_purchase(id, request.user.id);
+  }
+  
+  @ApiOperation({ summary: 'Get seller by ID' })
+  @HttpCode(200)
+  @Get(':id')
+  @Auth('admin', 'seller')
+  async getSellerById(@Param('id') id: number): Promise<Seller> {
+    return this.sellerService.findById(id);
   }
 }

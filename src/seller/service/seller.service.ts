@@ -99,7 +99,7 @@ export class SellerService {
           seller_id: parseInt(seller_id.toString()),
           id: parseInt(car_id.toString()),
         },
-        include: { 
+        include: {
           parts: {
             include: {
               part_status: true,
@@ -149,10 +149,10 @@ export class SellerService {
         HttpStatus.NOT_FOUND,
       );
     }
-    
+
     const purchaseParts = await this.prisma.purchasePart.findMany({
       where: {
-        seller_id: parseInt(seller_id.toString())
+        seller_id: parseInt(seller_id.toString()),
       },
       include: {
         part: {
@@ -240,7 +240,7 @@ export class SellerService {
         car: {
           seller_id: parseInt(seller_id.toString()),
         },
-        part_status_id: 2,
+        part_status_id: 3,
       },
     });
     for (let i = 1; i < 13; i++) {
@@ -251,5 +251,84 @@ export class SellerService {
       }
     }
     return year;
+  }
+
+  async findAllsellers(): Promise<Seller[]> {
+    return await this.prisma.seller.findMany();
+  }
+
+  async findById(id: number): Promise<Seller> {
+    const seller = await this.prisma.seller.findUnique({
+      where: {
+        user_id: Number(id),
+      },
+    });
+
+    if (!seller) {
+      throw new HttpException(
+        {
+          status: HttpStatus.NOT_FOUND,
+          error: 'Seller not found',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+    return seller;
+  }
+
+  async delete_purchase(
+    part_id: number,
+    seller_id: string,
+  ): Promise<PurchasePart> {
+    const target_purchase_part = await this.prisma.purchasePart.findUnique({
+      where: {
+        part_id: parseInt(String(part_id)),
+      },
+    });
+    if (!target_purchase_part) {
+      throw new HttpException(
+        {
+          status: HttpStatus.NOT_FOUND,
+          error: 'Purchase not found',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+    if (target_purchase_part.seller_id != parseInt(seller_id)) {
+      throw new HttpException(
+        {
+          status: HttpStatus.UNAUTHORIZED,
+          error: 'User_id does not match Seller_id',
+        },
+        HttpStatus.NOT_FOUND,
+      );
+    }
+
+    //deixar a peça disponivel denovo
+    await this.prisma.part.update({
+      where: {
+        id: target_purchase_part.part_id,
+      },
+      data: {
+        part_status_id: 1, //altera a peça para "disponivel
+      },
+    });
+
+    //pode deixar o fantasma existir até o buyer ver que foi cancelado????????
+    // talvez depois deleta todas purchase_parts as quais a respectiva parte tem status 1
+    await this.prisma.purchasePart.delete({
+      where: {
+        part_id: target_purchase_part.part_id, //deleta
+      },
+    });
+
+    await this.prisma.canceled_purchase_part.create({
+      data: {
+        part_id: target_purchase_part.part_id,
+        purchase_id: target_purchase_part.purchase_id,
+      },
+    });
+
+    return target_purchase_part;
   }
 }

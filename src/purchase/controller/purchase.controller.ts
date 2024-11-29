@@ -18,7 +18,7 @@ export class PurchaseController {
   constructor(private purchaseService: PurchaseService) {}
   @Post()
   @HttpCode(200)
-  @Auth('buyer')
+  @Auth('buyer', 'admin')
   async purchase(
     @Body() data: PurchaseDto,
     @Req() request: Request,
@@ -27,11 +27,9 @@ export class PurchaseController {
   }
 
   @Put(':part_id/update_purchase')
-  @Auth('seller')
+  @Auth('seller', 'admin')
   @HttpCode(200)
-  async update_status(
-    @Param('part_id') part_id: string,
-  ): Promise<Part> {
+  async update_status(@Param('part_id') part_id: string): Promise<Part> {
     return this.purchaseService.update(part_id);
   }
 }
