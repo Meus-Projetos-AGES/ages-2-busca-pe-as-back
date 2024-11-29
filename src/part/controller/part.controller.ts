@@ -11,7 +11,7 @@ export class PartController {
   constructor(private partService: PartService) {}
 
   @ApiOperation({ summary: 'get all parts' })
-  @Auth('buyer')
+  @Auth('buyer', 'admin')
   @Get('part/available')
   async getParts(
     @Query('brand_id') brand_id: number,
@@ -30,7 +30,7 @@ export class PartController {
   }
 
   @ApiOperation({ summary: 'update part' })
-  @Auth('seller')
+  @Auth('seller', 'admin')
   @Put('part/:id')
   async updatePart(
     @Param('id') id: number,
@@ -40,7 +40,7 @@ export class PartController {
   }
 
   @ApiOperation({ summary: 'create part' })
-  @Auth('seller')
+  @Auth('seller', 'admin')
   @Post('part')
   async createPart(
     @Body() part: PartDTO,
@@ -49,7 +49,7 @@ export class PartController {
   }
 
   @ApiOperation({ summary: 'delete part by id' })
-  @Auth('seller')
+  @Auth('seller', 'admin')
   @Put('part/:id/delete')
   async deletePart(
     @Param('id') id: number,

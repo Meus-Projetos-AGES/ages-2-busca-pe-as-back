@@ -13,7 +13,7 @@ export class CarController {
   ) {}
 
   @ApiOperation({ summary: 'Post a new car with your parts' })
-  @Auth('seller')
+  @Auth('seller', 'admin')
   @ApiBody({
     schema: {
       type: 'object',
@@ -81,28 +81,28 @@ export class CarController {
   }
 
   @ApiOperation({ summary: 'Get all brands' })
-  @Auth('seller', 'buyer')
+  @Auth('seller', 'buyer', 'admin')
   @Get('brand')
   async findAllBrands(): Promise<Brand[]> {
     return this.carService.findAllBrands();
   }
 
   @ApiOperation({ summary: 'get all models' })
-  @Auth('seller', 'buyer')
+  @Auth('seller', 'buyer', 'admin')
   @Get('brand/:brand_id/model')
   async getModels(@Param('brand_id') brand_id: number): Promise<Model[]> {
     return this.carService.findAllModels(Number(brand_id));
   }
 
   @ApiOperation({ summary: 'Get all parts' })
-  @Auth('seller', 'buyer')
+  @Auth('seller', 'buyer', 'admin')
   @Get('part')
   async findAllPartTypes(): Promise<PartType[]> {
     return this.carService.findAllPartTypes();
   }
 
   @ApiOperation({ summary: 'Update an existing car' })
-  @Auth('seller')
+  @Auth('seller', 'admin')
   @ApiBody({
     schema: {
       type: 'object',

@@ -172,7 +172,7 @@ export class SellerController {
   @ApiOperation({ summary: 'computes total revenue' }) //consulta de estoque
   @HttpCode(200)
   @Get(':id/revenue/:ano')
-  @Auth('seller')
+  @Auth('seller', 'admin')
   async revenue(
     @Param('id') id: number,
     @Param('ano') ano: number,
@@ -184,7 +184,7 @@ export class SellerController {
   @ApiOperation({ summary: 'computes total spending' }) //consulta de estoque
   @HttpCode(200)
   @Get(':id/spending/:ano')
-  @Auth('seller')
+  @Auth('seller', 'admin')
   async spending(
     @Param('id') id: number,
     @Param('ano') ano: number,
@@ -196,7 +196,7 @@ export class SellerController {
   @ApiOperation({ summary: 'deletes the specified purchase' }) //consulta de estoque
   @HttpCode(200)
   @Delete(':part_id/delete_purchase')
-  @Auth('seller')
+  @Auth('seller', 'admin')
   async delete_purchase(
     @Param('part_id') id: number,
     @Req() request: Request,
