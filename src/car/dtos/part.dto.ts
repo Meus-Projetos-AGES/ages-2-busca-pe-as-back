@@ -1,4 +1,3 @@
-import { CarDTO } from "./car.dto";
 import { PartStatusDTO } from "./part-status.dto"; 
 import { PartTypeDTO } from "./part-type.dto"; 
 

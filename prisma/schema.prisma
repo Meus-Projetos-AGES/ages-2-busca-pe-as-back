@@ -13,7 +13,7 @@ model Role {
   updated_at DateTime @default(now()) @db.Timestamp(6)
   created_at DateTime @default(now()) @db.Timestamp(6)
 
-  users      User[]   @relation("RoleUsers")
+  users User[] @relation("RoleUsers")
 
   @@map("Role")
 }
@@ -30,74 +30,73 @@ model User {
   created_at      DateTime @default(now()) @db.Timestamp(6)
   role            Role     @relation("RoleUsers", fields: [role_id], references: [id])
 
-
   Seller Seller? @relation("SellerUser")
-  Buyer Buyer? @relation("BuyerUser")
+  Buyer  Buyer?  @relation("BuyerUser")
 
-  @@map("User")
   @@unique([email])
+  @@map("User")
 }
 
 model Seller {
-  user_id         Int      @id
-  seller_code     String   @db.VarChar(11)
+  user_id     Int    @id
+  seller_code String @db.VarChar(11)
 
-  company_name    String   @db.VarChar
-  trading_name    String   @db.VarChar
+  company_name String @db.VarChar
+  trading_name String @db.VarChar
 
-  document_number String   @db.VarChar(14)
+  document_number String @db.VarChar(14)
 
-  email           String   @db.VarChar
+  email String @db.VarChar
 
   phone_country_code String @db.VarChar(3)
-  phone_area_code String    @db.VarChar(2)
-  phone_number    String   @db.VarChar(9)
+  phone_area_code    String @db.VarChar(2)
+  phone_number       String @db.VarChar(9)
 
-  street          String   @db.VarChar
-  neighborhood    String   @db.VarChar
-  number          String   @db.VarChar
-  city            String   @db.VarChar
-  state           String   @db.VarChar(2)
-  complement      String   @db.VarChar
-  postal_code     String   @db.VarChar(8)
+  street       String @db.VarChar
+  neighborhood String @db.VarChar
+  number       String @db.VarChar
+  city         String @db.VarChar
+  state        String @db.VarChar(2)
+  complement   String @db.VarChar
+  postal_code  String @db.VarChar(8)
 
-  updated_at      DateTime @default(now()) @db.Timestamp(6)
-  created_at      DateTime @default(now()) @db.Timestamp(6)
+  updated_at DateTime @default(now()) @db.Timestamp(6)
+  created_at DateTime @default(now()) @db.Timestamp(6)
 
-  user            User     @relation("SellerUser", fields: [user_id], references: [id])
-  Car Car[] @relation("CarSeller")
+  user          User           @relation("SellerUser", fields: [user_id], references: [id])
+  Car           Car[]          @relation("CarSeller")
   purchase_part PurchasePart[]
 
   @@map("Seller")
 }
 
 model Buyer {
-  user_id         Int      @id
+  user_id Int @id
 
-  company_name    String   @db.VarChar
-  trading_name    String   @db.VarChar
+  company_name String @db.VarChar
+  trading_name String @db.VarChar
 
-  document_number String   @db.VarChar(11)
+  document_number String @db.VarChar(14)
 
-  email           String   @db.VarChar
+  email String @db.VarChar
 
   phone_country_code String @db.VarChar(3)
-  phone_area_code String    @db.VarChar(2)
-  phone_number    String   @db.VarChar(9)
+  phone_area_code    String @db.VarChar(2)
+  phone_number       String @db.VarChar(9)
 
-  street          String   @db.VarChar
-  neighborhood    String   @db.VarChar
-  number          String   @db.VarChar
-  city            String   @db.VarChar
-  state           String   @db.VarChar(2)
-  complement      String   @db.VarChar
-  postal_code     String   @db.VarChar(8)
+  street       String @db.VarChar
+  neighborhood String @db.VarChar
+  number       String @db.VarChar
+  city         String @db.VarChar
+  state        String @db.VarChar(2)
+  complement   String @db.VarChar
+  postal_code  String @db.VarChar(8)
 
-  updated_at      DateTime @default(now()) @db.Timestamp(6)
-  created_at      DateTime @default(now()) @db.Timestamp(6)
+  updated_at DateTime @default(now()) @db.Timestamp(6)
+  created_at DateTime @default(now()) @db.Timestamp(6)
 
-  user            User     @relation("BuyerUser", fields: [user_id], references: [id])
-  purchase        Purchase[]
+  user     User       @relation("BuyerUser", fields: [user_id], references: [id])
+  purchase Purchase[]
 
   @@map("Buyer")
 }
@@ -108,7 +107,7 @@ model Brand {
   updated_at DateTime @default(now()) @db.Timestamp(6)
   created_at DateTime @default(now()) @db.Timestamp(6)
 
-  models     Model[]  @relation("BrandModels")
+  models Model[] @relation("BrandModels")
 
   @@map("Brand")
 }
@@ -116,32 +115,32 @@ model Brand {
 model Model {
   id         Int      @id @default(autoincrement())
   enumerator String   @db.VarChar
-  brand_id    Int
-  updated_at  DateTime @default(now()) @db.Timestamp(6)
-  created_at  DateTime @default(now()) @db.Timestamp(6)
+  brand_id   Int
+  updated_at DateTime @default(now()) @db.Timestamp(6)
+  created_at DateTime @default(now()) @db.Timestamp(6)
 
-  brand      Brand    @relation("BrandModels", fields: [brand_id], references: [id])
+  brand Brand @relation("BrandModels", fields: [brand_id], references: [id])
 
-  cars       Car[]    @relation("ModelCars")
+  cars Car[] @relation("ModelCars")
 
   @@map("Model")
 }
 
 model Car {
-  id            Int      @id @default(autoincrement())
+  id            Int       @id @default(autoincrement())
   seller_id     Int
   model_id      Int
-  release_year  DateTime @db.Date
-  cost          Float    @db.DoublePrecision
-  purchase_date DateTime @db.Date
+  release_year  DateTime  @db.Date
+  cost          Float     @db.DoublePrecision
+  purchase_date DateTime  @db.Date
   sale_date     DateTime? @db.Date
-  updated_at    DateTime @default(now()) @db.Timestamp(6)
-  created_at    DateTime @default(now()) @db.Timestamp(6)
+  updated_at    DateTime  @default(now()) @db.Timestamp(6)
+  created_at    DateTime  @default(now()) @db.Timestamp(6)
 
-  seller        Seller   @relation("CarSeller", fields: [seller_id], references: [user_id])
-  model         Model    @relation("ModelCars", fields: [model_id], references: [id])
+  seller Seller @relation("CarSeller", fields: [seller_id], references: [user_id])
+  model  Model  @relation("ModelCars", fields: [model_id], references: [id])
 
-  parts         Part[]   @relation("CarParts")
+  parts Part[] @relation("CarParts")
 
   @@map("Car")
 }
@@ -152,7 +151,7 @@ model PartStatus {
   updated_at DateTime @default(now()) @db.Timestamp(6)
   created_at DateTime @default(now()) @db.Timestamp(6)
 
-  parts      Part[]   @relation("PartStatusParts")
+  parts Part[] @relation("PartStatusParts")
 
   @@map("PartStatus")
 }
@@ -163,50 +162,65 @@ model PartType {
   updated_at DateTime @default(now()) @db.Timestamp(6)
   created_at DateTime @default(now()) @db.Timestamp(6)
 
-  parts      Part[]   @relation("PartTypeParts")
+  parts Part[] @relation("PartTypeParts")
 
   @@map("PartType")
 }
 
 model Part {
-  id            Int      @id @default(autoincrement())
-  car_id        Int
+  id             Int      @id @default(autoincrement())
+  car_id         Int
   part_status_id Int
-  part_type_id  Int
-  description   String   @db.VarChar
-  price         Float    @db.DoublePrecision
-  updated_at    DateTime @default(now()) @db.Timestamp(6)
-  created_at    DateTime @default(now()) @db.Timestamp(6)
+  part_type_id   Int
+  description    String   @db.VarChar
+  price          Float    @db.DoublePrecision
+  updated_at     DateTime @default(now()) @db.Timestamp(6)
+  created_at     DateTime @default(now()) @db.Timestamp(6)
 
-  car           Car      @relation("CarParts", fields: [car_id], references: [id])
-  part_status   PartStatus @relation("PartStatusParts", fields: [part_status_id], references: [id])
-  part_type     PartType @relation("PartTypeParts", fields: [part_type_id], references: [id])
+  car         Car        @relation("CarParts", fields: [car_id], references: [id])
+  part_status PartStatus @relation("PartStatusParts", fields: [part_status_id], references: [id])
+  part_type   PartType   @relation("PartTypeParts", fields: [part_type_id], references: [id])
 
-  purchase_part     PurchasePart? @relation("PartPurchasePart")
+  purchase_part          PurchasePart?            @relation("PartPurchasePart")
+  canceled_purchase_part Canceled_purchase_part[] // das vezes que essa compra for cancelada
+
   @@map("Part")
 }
 
 model Purchase {
-  id                Int      @id @default(autoincrement())
-  description       String   @db.VarChar
-  buyer_id          Int
-  buyer             Buyer    @relation(fields: [buyer_id], references: [user_id])
-  updated_at        DateTime @default(now()) @db.Timestamp(6)
-  created_at        DateTime @default(now()) @db.Timestamp(6)
+  id          Int      @id @default(autoincrement())
+  description String   @db.VarChar
+  buyer_id    Int
+  buyer       Buyer    @relation(fields: [buyer_id], references: [user_id])
+  updated_at  DateTime @default(now()) @db.Timestamp(6)
+  created_at  DateTime @default(now()) @db.Timestamp(6)
 
-  purchase_parts    PurchasePart[]
+  purchase_parts         PurchasePart[]
+  canceled_purchase_part Canceled_purchase_part[]
+
   @@map("Purchase")
 }
 
 model PurchasePart {
   purchase_id Int
 
-  seller_id        Int
-  seller           Seller   @relation(fields: [seller_id], references: [user_id])
-  part_id          Int      @unique
-  part             Part     @relation("PartPurchasePart", fields: [part_id], references: [id])
+  seller_id Int
+  seller    Seller @relation(fields: [seller_id], references: [user_id])
+  part_id   Int    @unique
+  part      Part   @relation("PartPurchasePart", fields: [part_id], references: [id])
 
-  purchase         Purchase @relation(fields: [purchase_id], references: [id])
+  purchase Purchase @relation(fields: [purchase_id], references: [id])
+
+  @@id([purchase_id, part_id])
+}
+
+model Canceled_purchase_part {
+  purchase_id Int
+
+  part_id Int
+  part    Part @relation(fields: [part_id], references: [id])
+
+  purchase Purchase @relation(fields: [purchase_id], references: [id])
 
   @@id([purchase_id, part_id])
 }
