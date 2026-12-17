@@ -6,8 +6,8 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const allowedOrigins = [
     'http://localhost:5173',
-    'http://18.191.157.100',
-    'http://buscapecas.duckdns.org',
+    'http://localhost:3000',
+    'http://localhost:8080',
   ];
   app.enableCors({
     origin: (origin, callback) => {
